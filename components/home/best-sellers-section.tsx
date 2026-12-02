@@ -1,25 +1,72 @@
-import { connection } from "next/server";
+import { ButtonLink } from "@/components/ui/design-system/button";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { ProductCard } from "@/components/products/product-card";
+import { BestSellersCarousel } from "@/components/home/best-sellers-carousel";
+import { products as catalogueProducts } from "@/lib/data/products";
 import { getProductsAsync } from "@/lib/data/products-db";
+import type { Product } from "@/types/product";
+
+function buildPool(products: Product[]): Product[] {
+  const keys = new Set(products.map((product) => `${product.slug}|${product.name}`));
+  return [
+    ...products,
+    ...catalogueProducts.filter(
+      (product) => !keys.has(`${product.slug}|${product.name}`),
+    ),
+  ];
+}
+
+function pickProducts(products: Product[], count = 6): Product[] {
+  const seen = new Set<string>();
+  const picked: Product[] = [];
+  for (const product of products) {
+    const key = `${product.slug}|${product.name}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    picked.push(product);
+    if (picked.length === count) break;
+  }
+  return picked;
+}
 
 export async function BestSellersSection() {
-  await connection();
-  const products = await getProductsAsync();
-  const bestSellers = products.filter((p) => p.badge === "Bestseller" || (p.rating ?? 0) >= 4.8).slice(0, 4);
+  const pool = buildPool(await getProductsAsync());
+  const rankedBest = [...pool].sort((a, b) => {
+    const score = (product: Product) =>
+      (product.badge === "Bestseller" ? 10 : 0) + (product.rating ?? 0);
+    return score(b) - score(a);
+  });
+  const rankedNew = [...pool].sort(
+    (a, b) => Number(b.badge === "New") - Number(a.badge === "New"),
+  );
+  const bestSellers = pickProducts(rankedBest);
+  const newArrivals = pickProducts(rankedNew);
+
   return (
-    <section className="bg-surface py-20 sm:py-28">
+    <section
+      id="best-sellers"
+      className="bg-surface py-20 sm:py-24"
+      aria-labelledby="best-sellers-heading"
+    >
+      <span id="new-arrivals" className="block scroll-mt-28" aria-hidden="true" />
       <Container>
-        <SectionHeading
-          eyebrow="Best Sellers"
-          title="Most loved by our clientele"
-          description="Timeless designs chosen for their brilliance, craftsmanship, and effortless elegance."
-        />
-        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
-          {bestSellers.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="Best Sellers"
+            title="Most loved by our clientele"
+            description="The pieces that quietly become favourites, chosen for brilliance and ease of wear."
+            align="left"
+            className="max-w-2xl"
+          />
+          <ButtonLink href="/products" variant="link" className="self-start sm:self-auto">
+            Shop all pieces
+            <ArrowRightIcon className="h-4 w-4" />
+          </ButtonLink>
+        </div>
+
+        <div className="mt-10">
+          <BestSellersCarousel bestSellers={bestSellers} newArrivals={newArrivals} />
         </div>
       </Container>
     </section>

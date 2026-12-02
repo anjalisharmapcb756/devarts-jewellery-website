@@ -88,7 +88,7 @@ function MegaMenu({
       aria-labelledby={labelledBy}
       className={[
         "absolute inset-x-0 top-full z-[var(--z-overlay)] border-b border-border bg-surface shadow-overlay",
-        "transition duration-[var(--duration-[var(--duration-base)])] ease-luxury",
+        "transition duration-[var(--duration-base)] ease-luxury",
         open
           ? "visible translate-y-0 opacity-100 pointer-events-auto"
           : "invisible -translate-y-2 opacity-0 pointer-events-none",
@@ -322,19 +322,40 @@ function MobileMenu({
 export function SiteHeader() {
   const pathname = usePathname();
   const { wishlist, cartCount } = useStore();
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<MenuState>(null);
-  const [mobileSection, setMobileSection] = useState<MenuState>(null);
+  const [navigationState, setNavigationState] = useState({
+    pathname,
+    searchOpen: false,
+    mobileOpen: false,
+    activeMenu: null as MenuState,
+    mobileSection: null as MenuState,
+  });
   const [scrolled, setScrolled] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const lastScrollY = useRef(0);
 
-  useEffect(() => {
-    setMobileOpen(false);
-    setActiveMenu(null);
-    setMobileSection(null);
-  }, [pathname]);
+  if (navigationState.pathname !== pathname) {
+    setNavigationState((current) => ({
+      ...current,
+      pathname,
+      searchOpen: false,
+      mobileOpen: false,
+      activeMenu: null,
+      mobileSection: null,
+    }));
+  }
+
+  const { searchOpen, mobileOpen, activeMenu, mobileSection } = navigationState;
+  const setSearchOpen = (value: boolean) =>
+    setNavigationState((current) => ({ ...current, searchOpen: value }));
+  const setMobileOpen = (value: boolean | ((current: boolean) => boolean)) =>
+    setNavigationState((current) => ({
+      ...current,
+      mobileOpen: typeof value === "function" ? value(current.mobileOpen) : value,
+    }));
+  const setActiveMenu = (value: MenuState) =>
+    setNavigationState((current) => ({ ...current, activeMenu: value }));
+  const setMobileSection = (value: MenuState) =>
+    setNavigationState((current) => ({ ...current, mobileSection: value }));
 
   useEffect(() => {
     function handleScroll() {
@@ -382,7 +403,7 @@ export function SiteHeader() {
       <header
         className={[
           "sticky top-0 z-[var(--z-header)] border-b border-border bg-surface/95 backdrop-blur",
-          "transition-[transform,box-shadow] duration-[var(--duration-[var(--duration-base)])] ease-luxury",
+          "transition-[transform,box-shadow] duration-[var(--duration-base)] ease-luxury",
           scrolled ? "shadow-card" : "",
           headerHidden ? "-translate-y-full" : "translate-y-0",
         ]

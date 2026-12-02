@@ -1,39 +1,60 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/design-system/button";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { collections } from "@/lib/data/homepage";
 
 export function FeaturedCollectionsSection() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="border-y border-border bg-surface-muted/35 py-20 sm:py-24" aria-labelledby="featured-collections-heading">
       <Container>
-        <SectionHeading
-          eyebrow="Featured Collections"
-          title="Curated for every chapter"
-          description="Explore editorial collections where artistry, heritage, and contemporary design meet."
-        />
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {collections.map((collection, index) => (
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="Featured Collections"
+            title="Curated for every chapter"
+            description="Considered edits of the pieces our clients return to again and again."
+            align="left"
+            className="max-w-2xl"
+          />
+          <ButtonLink href="/collections" variant="link" className="self-start sm:self-auto">
+            All collections
+            <ArrowRightIcon className="h-4 w-4" />
+          </ButtonLink>
+        </div>
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {collections.map((collection) => (
             <Link
               key={collection.name}
               href={collection.href}
-              className={`group relative overflow-hidden ${index === 0 ? "lg:row-span-2" : ""}`}
+              className="group flex h-full flex-col border border-border bg-surface"
             >
-              <div className={`relative ${index === 0 ? "min-h-[420px] lg:min-h-full" : "aspect-[5/4]"}`}>
+              <div className="relative aspect-[4/5] overflow-hidden bg-surface-muted">
                 <Image
                   src={collection.image}
-                  alt={collection.name}
+                  alt={`${collection.name} jewellery edit`}
                   fill
-                  sizes="(min-width: 1024px) 33vw, 100vw"
-                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition duration-[var(--duration-slow)] ease-luxury group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#292521]/60 via-[#292521]/10 to-transparent" />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-8">
-                <p className="text-xs tracking-[0.24em] text-[#efe4cf] uppercase">Collection</p>
-                <h3 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">{collection.name}</h3>
-                <p className="mt-3 max-w-sm text-sm leading-6 text-white/85">{collection.description}</p>
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-center justify-between text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
+                  <span>{collection.index}</span>
+                  <span>Signature edit</span>
+                </div>
+                <h3 className="mt-4 font-display text-card-title text-foreground">
+                  {collection.name}
+                </h3>
+                <p className="mt-2 text-body-sm leading-7 text-muted">
+                  {collection.description}
+                </p>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-eyebrow font-medium tracking-label text-accent-text uppercase">
+                  Explore collection
+                  <ArrowRightIcon className="h-4 w-4" />
+                </span>
               </div>
             </Link>
           ))}

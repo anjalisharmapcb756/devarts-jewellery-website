@@ -3,20 +3,36 @@ import { Container } from "@/components/ui/container";
 
 export function NewsletterSection() {
   return (
-    <section className="py-20 sm:py-28">
-      <Container>
-        <div className="bg-[#292521] px-8 py-14 text-center text-[#F8F5F0] sm:px-12 sm:py-20">
-          <p className="text-xs font-medium tracking-[0.32em] text-accent uppercase">
-            Newsletter
+    <section className="py-20 sm:py-24" aria-labelledby="newsletter-heading">
+      <Container className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="max-w-xl">
+          <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
+            Private Letters
           </p>
-          <h2 className="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
-            Enter the world of Vara
+          <h2
+            id="newsletter-heading"
+            className="mt-5 font-display text-display-sm leading-[1.05] tracking-display text-foreground"
+          >
+            A quieter kind of invitation.
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#D9D2C7]">
-            Receive early access to new collections, private offers, and stories
-            from our atelier.
+          <p className="mt-6 text-body-lg leading-8 text-muted">
+            New collections, atelier stories and first views — sent with care,
+            never in excess.
           </p>
+        </div>
+
+        <div className="border border-border bg-surface p-8 shadow-card sm:p-10">
+          <div className="flex items-center justify-between border-b border-border pb-5">
+            <p className="text-eyebrow font-medium tracking-label text-muted uppercase">
+              The Auréa Letter
+            </p>
+            <span className="text-caption text-accent-text">Monthly</span>
+          </div>
           <NewsletterForm />
+          <p className="mt-6 text-caption leading-6 text-muted">
+            By subscribing, you agree to receive occasional email from Auréa.
+            Unsubscribe at any time.
+          </p>
         </div>
       </Container>
     </section>

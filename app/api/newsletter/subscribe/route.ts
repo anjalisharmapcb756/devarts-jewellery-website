@@ -1,9 +1,12 @@
 import { connection } from "next/server";
 import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/mongodb";
-import { Subscriber } from "@/lib/models/Subscriber";
+import { proxyToBackend } from "@/lib/server/backend-proxy";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
 
 export async function POST(request: Request) {
   await connection();
@@ -20,19 +23,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: { message: "Enter a valid email address.", code: "VALIDATION_ERROR" } }, { status: 400 });
   }
 
-  try {
-    await connectDB();
-    await Subscriber.updateOne(
-      { email },
-      { $setOnInsert: { email, source: "newsletter" } },
-      { upsert: true, runValidators: true },
-    );
+  const proxyResponse = await proxyToBackend(request, {
+    path: "/api/newsletter/subscribe",
+    method: "POST",
+    body: { email },
+  });
+
+  if (proxyResponse.ok) {
     return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error("Newsletter subscription failed", error instanceof Error ? error.message : "Unknown error");
-    return NextResponse.json(
-      { error: { message: "Unable to subscribe right now. Please try again.", code: "SUBSCRIPTION_FAILED" } },
-      { status: 503 },
-    );
   }
+
+  const payload: unknown = await proxyResponse.json().catch(() => null);
+  let message = "Unable to subscribe right now. Please try again.";
+  let code = "SUBSCRIPTION_FAILED";
+
+  if (isRecord(payload) && isRecord(payload.error)) {
+    if (typeof payload.error.message === "string" && payload.error.message) {
+      message = payload.error.message;
+    }
+    if (typeof payload.error.code === "string" && payload.error.code) {
+      code = payload.error.code;
+    }
+  } else if (isRecord(payload) && typeof payload.error === "string" && payload.error) {
+    message = payload.error;
+  }
+
+  return NextResponse.json({ error: { message, code } }, { status: proxyResponse.status });
 }

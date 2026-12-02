@@ -86,7 +86,7 @@ function FooterColumn({
 }
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
+  const copyrightYear = "2026";
 
   return (
     <footer className="bg-foreground text-on-dark">
@@ -165,7 +165,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-6 pt-8 text-caption text-white/50 lg:flex-row lg:items-center lg:justify-between">
-          <p>&copy; {year} Auréa Jewellery. All rights reserved.</p>
+          <p>&copy; {copyrightYear} Auréa Jewellery. All rights reserved.</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((link) => (
               <Link
