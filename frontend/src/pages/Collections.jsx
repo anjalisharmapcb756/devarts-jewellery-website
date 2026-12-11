@@ -58,9 +58,9 @@ export default function Collections() {
     <div>
       <section className="bg-surface-muted/40 border-b border-border">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Vara Catalogue</p>
+          <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Devarts Catalogue</p>
           <h1 className="mt-3 font-display text-5xl sm:text-6xl">Jewellery & Collections</h1>
-          <p className="mt-4 max-w-2xl text-muted leading-7">Browse the Vara catalogue by category, gemstone, metal, occasion, and price — with jewellery in every collection.</p>
+          <p className="mt-4 max-w-2xl text-muted leading-7">Browse the Devarts catalogue by category, gemstone, metal, occasion, and price — with jewellery in every collection.</p>
         </div>
       </section>
 

@@ -58,7 +58,7 @@ export default function Login() {
       </form>
 
       <div className="mt-8 border-t border-border pt-6 text-sm text-muted space-y-2">
-        <p>New to Vara? <Link to="/register" className="text-accent hover:underline">Create an account</Link></p>
+        <p>New to Devarts? <Link to="/register" className="text-accent hover:underline">Create an account</Link></p>
         <p>Looking for orders or wishlist? <Link to="/account" className="text-accent hover:underline">Go to account</Link></p>
       </div>
     </div>

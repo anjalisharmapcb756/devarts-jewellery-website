@@ -8,7 +8,7 @@ export const instant = false;
 
 export const metadata: Metadata = {
   title: "Login",
-  description: "Sign in to your Vara account.",
+  description: "Sign in to your Devarts account.",
   robots: noIndex,
 };
 
@@ -18,7 +18,7 @@ export default function LoginPage() {
       eyebrow="Account"
       title="Sign In"
       description="Welcome back. Access your orders, saved addresses, and wishlist."
-      footer={<span>Secure sign-in to your Vara account.</span>}
+      footer={<span>Secure sign-in to your Devarts account.</span>}
     >
       <Suspense fallback={<div className="h-64 animate-pulse bg-surface-muted" />}>
         <LoginForm />

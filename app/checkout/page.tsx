@@ -9,7 +9,7 @@ import { noIndex } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Complete your Vara jewellery purchase.",
+  description: "Complete your Devarts jewellery purchase.",
   robots: noIndex,
 };
 

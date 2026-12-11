@@ -1,4 +1,4 @@
-﻿# Environment Variables (Vara)
+﻿# Environment Variables (Devarts)
 
 Create `.env.local` for the legacy Next.js app and `backend/.env` for the Express API. Never commit real secrets. The canonical deployed stack is:
 

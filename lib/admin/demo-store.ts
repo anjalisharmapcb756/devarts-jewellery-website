@@ -14,8 +14,8 @@ export type StoreSettings = {
 };
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  storeName: "Vara",
-  supportEmail: "support@vara.example.com",
+  storeName: "Devarts",
+  supportEmail: "support@devarts.example.com",
   supportPhone: "+91 00000 00000",
   announcement: "Complimentary insured shipping on orders above ₹50,000",
   freeShippingThreshold: "50000",
@@ -69,7 +69,7 @@ function seed(): DemoDB {
     default_gemstone_id: gemByName[p.gemstone] || null,
     default_metal_id: metByName[p.metal] || null,
     occasion: p.occasion || "Everyday", price_inr: p.price, original_price_inr: p.originalPrice ?? null,
-    sku: `VARA-${p.id.toUpperCase()}`, stock_quantity: p.inStock ? 10 : 0, is_in_stock: p.inStock,
+    sku: `DEVARTS-${p.id.toUpperCase()}`, stock_quantity: p.inStock ? 10 : 0, is_in_stock: p.inStock,
     badge: p.badge || null, metal_purity: p.specifications?.metalPurity || null,
     metal_weight: p.specifications?.metalWeight || null, gemstone_weight: p.specifications?.gemstoneWeight || null,
     gemstone_quality: p.specifications?.gemstoneQuality || null, setting: p.specifications?.setting || null,
@@ -90,8 +90,8 @@ function seed(): DemoDB {
   ];
   const now = Date.now();
   const orders = [
-    { id: "ord_1", order_number: "VARA-1001", user_id: "cust_1", status: "delivered", payment_status: "paid", subtotal_inr: 89500, discount_inr: 0, shipping_inr: 0, total_inr: 89500, placed_at: new Date(now - 12 * 86400000).toISOString(), shipping_address_id: "addr_1", customer_addresses: addresses[0], profiles: { full_name: "Aarav Mehta", email: "aarav@example.com", phone: "+91 9876543210" } },
-    { id: "ord_2", order_number: "VARA-1002", user_id: "cust_2", status: "processing", payment_status: "paid", subtotal_inr: 64500, discount_inr: 0, shipping_inr: 0, total_inr: 64500, placed_at: new Date(now - 3 * 86400000).toISOString(), shipping_address_id: null, customer_addresses: null, profiles: { full_name: "Isha Kapoor", email: "isha@example.com", phone: "+91 9876501234" } },
+    { id: "ord_1", order_number: "DEVARTS-1001", user_id: "cust_1", status: "delivered", payment_status: "paid", subtotal_inr: 89500, discount_inr: 0, shipping_inr: 0, total_inr: 89500, placed_at: new Date(now - 12 * 86400000).toISOString(), shipping_address_id: "addr_1", customer_addresses: addresses[0], profiles: { full_name: "Aarav Mehta", email: "aarav@example.com", phone: "+91 9876543210" } },
+    { id: "ord_2", order_number: "DEVARTS-1002", user_id: "cust_2", status: "processing", payment_status: "paid", subtotal_inr: 64500, discount_inr: 0, shipping_inr: 0, total_inr: 64500, placed_at: new Date(now - 3 * 86400000).toISOString(), shipping_address_id: null, customer_addresses: null, profiles: { full_name: "Isha Kapoor", email: "isha@example.com", phone: "+91 9876501234" } },
   ];
   const orderItems = [
     { id: "oi_1", order_id: "ord_1", product_id: "p1", product_name: "Aurora Diamond Ring", quantity: 1, unit_price_inr: 89500, line_total_inr: 89500, metal: "Yellow Gold", gemstone: "Diamond", gemstone_size: "1.0 ct", ring_size: "14" },

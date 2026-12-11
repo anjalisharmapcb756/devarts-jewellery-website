@@ -144,7 +144,7 @@ export function CheckoutForm({ products, initialEmail = "" }: { products: Produc
         key: createData.keyId,
         amount: createData.amount,
         currency: createData.currency,
-        name: "Vara",
+        name: "Devarts",
         description: "Luxury Jewellery Purchase",
         order_id: createData.razorpayOrderId,
         prefill: { email, contact: phone, name: shipping.fullName },

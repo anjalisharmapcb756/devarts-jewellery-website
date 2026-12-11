@@ -29,8 +29,8 @@ function mapProduct(row: DbRow): Product {
     gemstones: Object.fromEntries(gems.map((o) => [o.label, Number(o.price_delta_inr ?? 0)])) as Partial<Record<GemstoneT, number>>,
     gemstoneSizes: Object.fromEntries(sizes.map((o) => [o.label, Number(o.price_delta_inr ?? 0)])) as Record<string, number>,
   };
-  const reviews: ProductReview[] = (row.reviews ?? []).filter((r: DbRow) => r.is_approved !== false).map((r: DbRow) => ({ id: String(r.id || r._id), author: r.author_name ?? r.profiles?.full_name ?? "Vara Customer", rating: Number(r.rating ?? 5), title: r.title ?? "Beautiful piece", content: r.content ?? "", date: r.created_at ? new Date(r.created_at).toISOString().slice(0, 10) : "", verified: Boolean(r.is_verified_purchase) }));
-  const specs: ProductSpecifications = { metalPurity: row.metal_purity ?? "18K", metalWeight: row.metal_weight ?? "—", gemstoneWeight: row.gemstone_weight ?? "—", gemstoneQuality: row.gemstone_quality ?? "—", setting: row.setting ?? "—", certification: row.certification ?? "Vara Certified" };
+  const reviews: ProductReview[] = (row.reviews ?? []).filter((r: DbRow) => r.is_approved !== false).map((r: DbRow) => ({ id: String(r.id || r._id), author: r.author_name ?? r.profiles?.full_name ?? "Devarts Customer", rating: Number(r.rating ?? 5), title: r.title ?? "Beautiful piece", content: r.content ?? "", date: r.created_at ? new Date(r.created_at).toISOString().slice(0, 10) : "", verified: Boolean(r.is_verified_purchase) }));
+  const specs: ProductSpecifications = { metalPurity: row.metal_purity ?? "18K", metalWeight: row.metal_weight ?? "—", gemstoneWeight: row.gemstone_weight ?? "—", gemstoneQuality: row.gemstone_quality ?? "—", setting: row.setting ?? "—", certification: row.certification ?? "Devarts Certified" };
   return {
     id: String(row.id || row._id), slug: row.slug, name: row.name, description: row.description ?? "", details: row.details ?? undefined,
     price: Number(row.price_inr ?? 0), originalPrice: row.original_price_inr != null ? Number(row.original_price_inr) : undefined,

@@ -10,7 +10,7 @@ export default function Gallery() {
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <p className="text-[11px] uppercase tracking-[0.24em] text-accent">Our Legacy</p>
       <h1 className="mt-3 font-display text-5xl">Gallery &amp; Recognition</h1>
-      <p className="mt-4 max-w-2xl text-muted">A glimpse into our craftsmanship, awards, and milestones that define the Vara journey.</p>
+      <p className="mt-4 max-w-2xl text-muted">A glimpse into our craftsmanship, awards, and milestones that define the Devarts journey.</p>
       <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {IMAGES.map((img, i) => (
           <button key={img.src} type="button" onClick={() => setActive(i)} className="group relative aspect-[4/5] overflow-hidden border border-border bg-[#efe7da]" aria-label={`Open gallery image ${i + 1}`}>

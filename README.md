@@ -1,4 +1,4 @@
-﻿# Vara Jewellery Website
+﻿# Devarts Jewellery Website
 
 Luxury jewellery e-commerce app built with Next.js (App Router), TypeScript, Tailwind CSS, MongoDB/Mongoose, JWT auth, and Razorpay.
 

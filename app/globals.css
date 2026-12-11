@@ -9,7 +9,7 @@
 @source inline("-bottom-5 -left-5 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] aspect-[5/4] bg-accent/40 bg-foreground/20 bg-foreground/90 bg-surface-muted/35 border-accent/40 border-l border-white/20 from-[#292521]/5 from-[#292521]/85 gap-x-5 gap-y-2 grid-cols-2 group-hover:scale-[1.04] group-hover:translate-x-1 h-3 h-32 h-px hover:text-on-dark italic lg:grid-cols-[0.85fr_1.15fr] lg:grid-cols-[0.9fr_1.1fr] lg:grid-cols-[1.1fr_0.9fr] lg:grid-cols-3 lg:w-[23%] leading-[1.02] leading-[1.05] leading-[1.06] leading-snug mt-auto overflow-x-auto px-4 py-2 right-6 rotate-180 scroll-mt-28 shadow-card shrink-0 sm:grid-cols-3 sm:left-auto sm:p-10 sm:py-24 sm:w-72 sm:w-[46%] snap-mandatory snap-start snap-x text-2xl text-card-title text-on-dark text-on-dark/65 text-on-dark/70 text-on-dark/80 tracking-label via-[#292521]/10 via-[#292521]/85 w-10 w-3 w-[82%] xl:grid-cols-5");
 
 :root {
-  /* Auréa palette — brand values */
+  /* Devarts palette — brand values */
   --background: #f8f6f1;
   --background-secondary: #f1ede5;
   --surface: #fffdf9;

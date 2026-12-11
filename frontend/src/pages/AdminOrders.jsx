@@ -17,7 +17,7 @@ export default function AdminOrders() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Vara Admin</p>
+      <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Devarts Admin</p>
       <h1 className="mt-2 font-display text-4xl">Orders</h1>
       <AdminNav />
       {err && <p className="mt-4 text-sm text-[#8a4b4b]">{err}</p>}

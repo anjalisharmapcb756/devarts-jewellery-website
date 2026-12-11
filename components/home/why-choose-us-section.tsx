@@ -12,7 +12,7 @@ export function BrandStorySection() {
           <div className="relative aspect-[5/4] overflow-hidden bg-surface-muted">
             <Image
               src={storyImage}
-              alt="Auréa bridal jewellery styled in warm, natural light"
+              alt="Devarts bridal jewellery styled in warm, natural light"
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover"
@@ -40,7 +40,7 @@ export function BrandStorySection() {
             A house built on patience, precision and wonder.
           </h2>
           <p className="mt-6 text-body-lg leading-8 text-muted">
-            Auréa began with a simple belief: fine jewellery should feel as
+            Devarts began with a simple belief: fine jewellery should feel as
             considered as the moments it marks. We work in small batches,
            choosing each stone for its character and finishing every setting by hand.
           </p>

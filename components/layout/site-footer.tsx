@@ -97,7 +97,7 @@ export function SiteFooter() {
               href="/"
               className={`inline-block font-display text-display-sm tracking-display ${focusRing}`}
             >
-              Auréa
+              DEVARTS
             </Link>
             <p className="mt-6 max-w-sm text-body-sm leading-7 text-white/70">
               Fine jewellery crafted with intention — quiet silhouettes, considered materials
@@ -106,8 +106,8 @@ export function SiteFooter() {
             <div className="mt-8 space-y-2 text-body-sm text-white/70">
               <p>
                 <span className="text-white/45">Email</span>{" "}
-                <a href="mailto:care@aurea.example" className={`${luxuryTransition} hover:text-accent`}>
-                  care@aurea.example
+                <a href="mailto:care@devarts.example" className={`${luxuryTransition} hover:text-accent`}>
+                  care@devarts.example
                 </a>
               </p>
               <p>
@@ -165,7 +165,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-6 pt-8 text-caption text-white/50 lg:flex-row lg:items-center lg:justify-between">
-          <p>&copy; {copyrightYear} Auréa Jewellery. All rights reserved.</p>
+          <p>&copy; {copyrightYear} Devarts. All rights reserved.</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((link) => (
               <Link

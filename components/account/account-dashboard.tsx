@@ -114,7 +114,7 @@ export function AccountDashboard() {
           if (oRes.ok) {
             const oData = await oRes.json();
             if (Array.isArray(oData.orders) && oData.orders.length > 0) {
-              setOrders(oData.orders.map((o: any) => ({ id: o.orderNumber || o.id, date: o.date ? new Date(o.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—", total: formatInr(Number(o.total || 0)), status: String(o.status || "pending"), items: Array.isArray(o.items) ? o.items : [] })));
+              setOrders(oData.orders.map((o: any) => ({ id: o.orderNumber || o.id, date: o.date ? new Date(o.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "ï¿½", total: formatInr(Number(o.total || 0)), status: String(o.status || "pending"), items: Array.isArray(o.items) ? o.items : [] })));
             }
           }
         } catch {}
@@ -203,7 +203,7 @@ export function AccountDashboard() {
       <div className="flex flex-col gap-4 border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
           <p className="text-xs font-medium tracking-[0.24em] text-accent-text uppercase">Welcome</p>
-          <h2 className="mt-2 font-display text-3xl text-foreground">{user.fullName || "Vara Customer"}</h2>
+          <h2 className="mt-2 font-display text-3xl text-foreground">{user.fullName || "Devarts Customer"}</h2>
           <p className="mt-1 text-sm text-muted">{user.email}</p>
         </div>
         <button type="button" onClick={logout} className={btnSecondary}>Log Out</button>

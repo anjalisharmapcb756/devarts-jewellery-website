@@ -152,7 +152,7 @@ export default function Products({ categorySlug, collectionSlug, mode } = {}) {
     <div>
       <section className="border-b border-border bg-surface-muted/30">
         <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Vara Jewellery</p>
+          <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Devarts Jewellery</p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl">All Jewellery</h1>
           <p className="mt-3 max-w-2xl text-muted">Explore handcrafted rings, necklaces, earrings, bracelets, and engagement rings inspired by the world’s finest jewellery catalogues.</p>
         </div>

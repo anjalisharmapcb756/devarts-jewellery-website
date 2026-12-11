@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     await user.save();
     const base = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
     const link = `${base}/reset-password?token=${token}&email=${encodeURIComponent(user.email)}`;
-    console.log("[vara] Password reset link:", link);
+    console.log("[devarts] Password reset link:", link);
   }
   return NextResponse.json({ ok: true, message: "If an account exists for this email, a reset link has been generated. In development, check the server console." });
 }

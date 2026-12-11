@@ -24,13 +24,13 @@ export function NewsletterSection() {
         <div className="border border-border bg-surface p-8 shadow-card sm:p-10">
           <div className="flex items-center justify-between border-b border-border pb-5">
             <p className="text-eyebrow font-medium tracking-label text-muted uppercase">
-              The Auréa Letter
+              The Devarts Letter
             </p>
             <span className="text-caption text-accent-text">Monthly</span>
           </div>
           <NewsletterForm />
           <p className="mt-6 text-caption leading-6 text-muted">
-            By subscribing, you agree to receive occasional email from Auréa.
+            By subscribing, you agree to receive occasional email from Devarts.
             Unsubscribe at any time.
           </p>
         </div>

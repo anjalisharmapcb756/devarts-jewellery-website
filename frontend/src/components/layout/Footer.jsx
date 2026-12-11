@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="border-t border-border bg-surface-muted">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
         <div>
-          <div className="font-display text-3xl tracking-[0.08em]">VARA</div>
+          <div className="font-display text-3xl tracking-[0.08em]">DEVARTS</div>
           <p className="mt-3 text-sm leading-6 text-muted">Timeless Indian luxury jewellery, crafted with elegance.</p>
         </div>
         <div>
@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-border px-4 py-4 text-center text-xs text-muted">© {CURRENT_YEAR} Vara. All rights reserved.</div>
+      <div className="border-t border-border px-4 py-4 text-center text-xs text-muted">© {CURRENT_YEAR} Devarts. All rights reserved.</div>
     </footer>
   );
 }

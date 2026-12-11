@@ -34,7 +34,7 @@ export default function Register() {
     <div className="mx-auto max-w-lg px-4 py-14 sm:px-6">
       <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Account</p>
       <h1 className="mt-2 font-display text-4xl sm:text-5xl">Create Account</h1>
-      <p className="mt-3 text-sm text-muted">Join Vara to save your cart, wishlist, and order history.</p>
+      <p className="mt-3 text-sm text-muted">Join Devarts to save your cart, wishlist, and order history.</p>
 
       <div className="mt-8 flex border-b border-border">
         <span className="px-5 py-3 text-[11px] uppercase tracking-[0.16em] border-b-2 border-foreground -mb-px">Customer Registration</span>

@@ -44,7 +44,7 @@ export function NewsletterForm({ variant = "home" }: { variant?: Variant }) {
         throw new Error(data?.error?.message || "Unable to subscribe right now.");
       }
       setStatus("success");
-      setMessage("Thank you for subscribing. Welcome to Auréa.");
+      setMessage("Thank you for subscribing. Welcome to Devarts.");
       setEmail("");
     } catch (error) {
       setStatus("error");

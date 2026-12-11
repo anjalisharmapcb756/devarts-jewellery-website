@@ -32,7 +32,7 @@ export async function validateCoupon(code: string | null | undefined, subtotal: 
     discount = round2(Math.min(discount, subtotal));
     return { couponId: String(coupon._id), couponCode: coupon.code, couponDiscount: discount };
   }
-  if (normalized === "VARA10") return { couponId: "demo-coupon", couponCode: "VARA10", couponDiscount: round2(Math.min(subtotal * 0.1, subtotal)) };
+  if (normalized === "DEVARTS10" || normalized === "VARA10") return { couponId: "demo-coupon", couponCode: "DEVARTS10", couponDiscount: round2(Math.min(subtotal * 0.1, subtotal)) };
   throw new Error("Invalid coupon code.");
 }
 
@@ -78,5 +78,5 @@ export function generateOrderNumber() {
   const m = String(now.getMonth() + 1).padStart(2, "0");
   const d = String(now.getDate()).padStart(2, "0");
   const rand = crypto.randomBytes(4).toString("hex").toUpperCase().slice(0, 6);
-  return `VARA-${y}${m}${d}-${rand}`;
+  return `DEVARTS-${y}${m}${d}-${rand}`;
 }

@@ -6,7 +6,7 @@ export const instant = false;
 
 export const metadata = publicMetadata({
   title: "Gallery & Recognition",
-  description: "Explore Vara's gallery of craftsmanship, awards, and milestones.",
+  description: "Explore the Devarts gallery of craftsmanship, awards, and milestones.",
   path: "/gallery",
 });
 

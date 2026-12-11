@@ -38,7 +38,7 @@ async function seedIfEmpty() {
       const doc = await Product.create({
         name: p.name, slug: p.slug, description: p.description, details: p.details || null,
         category_id: catByName[p.category] || catByName["Rings"], default_gemstone_id: gemByName[p.gemstone] || null, default_metal_id: metByName[p.metal] || null,
-        occasion: p.occasion || "Everyday", price_inr: p.price, original_price_inr: p.originalPrice ?? null, sku: `VARA-${p.id.toUpperCase()}`,
+        occasion: p.occasion || "Everyday", price_inr: p.price, original_price_inr: p.originalPrice ?? null, sku: `DEVARTS-${p.id.toUpperCase()}`,
         stock_quantity: p.inStock ? 10 : 0, is_in_stock: p.inStock, badge: p.badge || null,
         metal_purity: p.specifications?.metalPurity || null, metal_weight: p.specifications?.metalWeight || null, gemstone_weight: p.specifications?.gemstoneWeight || null,
         gemstone_quality: p.specifications?.gemstoneQuality || null, setting: p.specifications?.setting || null, certification: p.specifications?.certification || null,
@@ -89,8 +89,8 @@ export async function mongoGetCustomers(q = "") { await seedIfEmpty(); const fil
 export async function mongoGetCustomerById(id: string) { await seedIfEmpty(); const u = await User.findById(id).lean(); if (!u) return null; const orders = await Order.find({ user_id: u._id }).sort({ placed_at: -1 }).lean(); const addresses = await CustomerAddress.find({ user_id: u._id }).sort({ createdAt: -1 }).lean(); return { customer: { ...mapDoc(u), full_name: u.fullName, email: u.email, phone: u.phone, role: u.role, created_at: u.createdAt }, orders: orders.map(mapDoc), addresses: addresses.map((a: any) => ({ ...mapDoc(a), user_id: String(a.user_id), is_default: a.is_default, postal_code: a.postal_code, full_name: a.full_name })) }; }
 
 const DEFAULT_SETTINGS = {
-  storeName: "Vara",
-  supportEmail: "support@vara.example.com",
+  storeName: "Devarts",
+  supportEmail: "support@devarts.example.com",
   supportPhone: "+91 00000 00000",
   announcement: "Complimentary insured shipping on orders above ₹50,000",
   freeShippingThreshold: "50000",

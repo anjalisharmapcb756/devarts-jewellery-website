@@ -25,7 +25,7 @@ export function GallerySection() {
         <SectionHeading
           eyebrow="Our Legacy"
           title="Gallery & Recognition"
-          description="A glimpse into our craftsmanship, awards, and milestones that define the Vara journey."
+          description="A glimpse into our craftsmanship, awards, and milestones that define the Devarts journey."
           align="center"
         />
 

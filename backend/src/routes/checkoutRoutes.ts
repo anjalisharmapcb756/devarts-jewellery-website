@@ -49,7 +49,7 @@ function generateOrderNumber() {
     String(now.getMonth() + 1).padStart(2, "0"),
     String(now.getDate()).padStart(2, "0"),
   ].join("");
-  return `VARA-${date}-${crypto.randomBytes(4).toString("hex").toUpperCase().slice(0, 6)}`;
+  return `DEVARTS-${date}-${crypto.randomBytes(4).toString("hex").toUpperCase().slice(0, 6)}`;
 }
 
 function isObjectId(value: string) {

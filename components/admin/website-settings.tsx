@@ -12,8 +12,8 @@ type Settings = {
 
 const KEY = "vara-admin-settings";
 const defaults: Settings = {
-  storeName: "Vara",
-  supportEmail: "support@vara.example.com",
+  storeName: "Devarts",
+  supportEmail: "support@devarts.example.com",
   supportPhone: "+91 00000 00000",
   announcement: "Complimentary insured shipping on orders above ₹50,000",
   freeShippingThreshold: "50000",

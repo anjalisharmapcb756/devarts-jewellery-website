@@ -23,7 +23,7 @@ function mapProduct(r: any, catMap: any, gemMap: any, metMap: any, imgs: any[]) 
     images: gallery.length ? gallery : [primary?.url ?? "/images/references/1.jpg"],
     inStock: r.is_in_stock ?? (Number(r.stock_quantity ?? 0) > 0),
     badge: r.badge ?? undefined, rating: 0, reviewCount: 0,
-    specifications: { metalPurity: r.metal_purity ?? "18K", metalWeight: r.metal_weight ?? "-", gemstoneWeight: r.gemstone_weight ?? "-", gemstoneQuality: r.gemstone_quality ?? "-", setting: r.setting ?? "-", certification: r.certification ?? "Vara Certified" },
+    specifications: { metalPurity: r.metal_purity ?? "18K", metalWeight: r.metal_weight ?? "-", gemstoneWeight: r.gemstone_weight ?? "-", gemstoneQuality: r.gemstone_quality ?? "-", setting: r.setting ?? "-", certification: r.certification ?? "Devarts Certified" },
     availableMetals: ["Yellow Gold", "White Gold", "Rose Gold", "Platinum"],
     availableGemstones: ["Diamond", "Emerald", "Ruby", "Sapphire", "Pearl"],
     gemstoneSizes: ["0.50 ct", "1.00 ct", "1.50 ct", "2.00 ct"],

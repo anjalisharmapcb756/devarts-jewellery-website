@@ -330,7 +330,7 @@ export function ProductDetail({ product, relatedProducts, allProducts }: Product
                 <p>{product.description}</p>
                 <p>
                   Crafted with meticulous attention to detail, this piece is designed to become a
-                  lasting part of your jewellery collection. Each Vara creation is finished by
+                  lasting part of your jewellery collection. Each Devarts creation is finished by
                   skilled artisans and inspected for exceptional quality.
                 </p>
               </div>

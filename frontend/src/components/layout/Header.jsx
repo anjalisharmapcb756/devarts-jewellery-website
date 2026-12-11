@@ -19,7 +19,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        <Link to="/" className="font-display text-3xl tracking-[0.08em] text-foreground">VARA</Link>
+        <Link to="/" className="font-display text-3xl tracking-[0.08em] text-foreground">DEVARTS</Link>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
           {nav.map((item) => (
             <NavLink key={item.to} to={item.to} className={({ isActive }) => `text-[11px] uppercase tracking-[0.18em] transition hover:text-accent ${isActive ? "text-accent" : "text-muted"}`}>

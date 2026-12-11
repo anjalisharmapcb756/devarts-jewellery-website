@@ -19,7 +19,7 @@ export function AdminSidebar({ adminName }: { adminName?: string | null }) {
   return (
     <aside className="flex w-full flex-col border-b border-[#3a3631] bg-[#292521] text-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-72 lg:border-b-0 lg:border-r">
       <div className="px-6 py-7 border-b border-[#3a3631]">
-        <Link href="/admin" className="font-display text-3xl tracking-tight text-white">Vara</Link>
+        <Link href="/admin" className="font-display text-3xl tracking-tight text-white">DEVARTS</Link>
         <p className="mt-1 text-[11px] tracking-[0.24em] text-[#c9b28a] uppercase">Admin Dashboard</p>
       </div>
       <nav className="flex-1 px-4 py-5">

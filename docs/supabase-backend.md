@@ -1,4 +1,4 @@
-# Vara Supabase Backend Integration
+# Devarts Supabase Backend Integration
 
 This project uses Supabase for authentication and database-driven catalogue/account data. Frontend code falls back to local mock product data when Supabase env vars are not configured, preserving local development and existing UI functionality.
 

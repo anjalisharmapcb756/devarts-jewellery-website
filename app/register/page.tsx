@@ -7,7 +7,7 @@ export const instant = false;
 
 export const metadata: Metadata = {
   title: "Register",
-  description: "Create your Vara account.",
+  description: "Create your Devarts account.",
   robots: noIndex,
 };
 
@@ -16,7 +16,7 @@ export default function RegisterPage() {
     <AuthShell
       eyebrow="Account"
       title="Create Account"
-      description="Join Vara for a personalised jewellery experience, saved favourites, and order history."
+      description="Join Devarts for a personalised jewellery experience, saved favourites, and order history."
     >
       <RegisterForm />
     </AuthShell>

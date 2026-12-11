@@ -1,6 +1,6 @@
-﻿# Vara Admin Backend (Express)
+﻿# Devarts Admin Backend (Express)
 
-Secure Node.js/Express backend for Vara admin operations. Uses MongoDB, bcrypt password hashing, JWT auth (Bearer token or httpOnly cookie), and role-based access control.
+Secure Node.js/Express backend for Devarts admin operations. Uses MongoDB, bcrypt password hashing, JWT auth (Bearer token or httpOnly cookie), and role-based access control.
 
 ## Setup
 

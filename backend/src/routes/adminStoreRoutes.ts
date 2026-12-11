@@ -183,7 +183,7 @@ router.get("/analytics", asyncHandler(async (_req, res) => {
 router.get("/settings", asyncHandler(async (_req, res) => {
   const settings: any = await AdminSetting.findOne({ key: "storefront" }).lean();
   res.json({
-    siteName: settings?.siteName || "Vara",
+    siteName: settings?.siteName || "Devarts",
     currency: settings?.currency || "INR",
   });
 }));

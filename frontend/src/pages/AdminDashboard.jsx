@@ -81,7 +81,7 @@ export default function AdminDashboard() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Vara Store Analytics</p>
+            <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Devarts Store Analytics</p>
             <h1 className="mt-2 font-display text-4xl sm:text-5xl">Super Admin Dashboard</h1>
             <p className="mt-2 text-sm text-muted">Welcome, {user.name || user.email}. Here’s how your store is performing.</p>
           </div>

@@ -50,7 +50,7 @@ export function AdminShell({ adminName, adminEmail, isDemo, children }: { adminN
             <span className="block h-4 w-5"><span className="block h-px w-5 bg-[#d9c39a]" /><span className="mt-1.5 block h-px w-5 bg-[#d9c39a]" /><span className="mt-1.5 block h-px w-5 bg-[#d9c39a]" /></span>
             Menu
           </button>
-          <Link href="/admin" className="font-display text-2xl text-white">Vara</Link>
+          <Link href="/admin" className="font-display text-2xl text-white">DEVARTS</Link>
           <Link href="/" className="text-xs tracking-[0.12em] text-[#c9b28a] uppercase">Store</Link>
         </div>
 
@@ -60,7 +60,7 @@ export function AdminShell({ adminName, adminEmail, isDemo, children }: { adminN
         <aside className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-[#3a3631] bg-[#292521] text-white transition-transform duration-200 lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex items-center justify-between border-b border-[#3a3631] px-6 py-7">
             <div>
-              <Link href="/admin" onClick={() => setOpen(false)} className="font-display text-3xl tracking-tight text-white">Vara</Link>
+              <Link href="/admin" onClick={() => setOpen(false)} className="font-display text-3xl tracking-tight text-white">DEVARTS</Link>
               <p className="mt-1 text-[11px] tracking-[0.24em] text-[#c9b28a] uppercase">Admin Dashboard</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} className="px-2 py-1 text-[#a89f95] hover:text-white lg:hidden" aria-label="Close menu">✕</button>
@@ -80,7 +80,7 @@ export function AdminShell({ adminName, adminEmail, isDemo, children }: { adminN
           <header className="border-b border-[#e3ddd4] bg-[#fdfbf8]/90 px-4 py-5 backdrop-blur sm:px-8">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] font-medium tracking-[0.28em] text-[#8a7453] uppercase">Vara Administration</p>
+                <p className="text-[11px] font-medium tracking-[0.28em] text-[#8a7453] uppercase">Devarts Administration</p>
                 <p className="mt-1 text-sm text-[#6e6861]">Manage catalogue, orders, customers, and store operations.</p>
               </div>
               <div className="hidden text-right sm:block">

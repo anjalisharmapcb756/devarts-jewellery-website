@@ -161,7 +161,7 @@ function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void })
     <Modal
       open={open}
       onClose={onClose}
-      title="Search Auréa"
+      title="Search Devarts"
       description="Find the piece that feels like yours."
       size="md"
     >
@@ -439,7 +439,7 @@ export function SiteHeader() {
               href="/"
               className="text-center font-display text-display-sm tracking-display text-foreground"
             >
-              Auréa
+              DEVARTS
             </Link>
 
             <div className="flex items-center justify-end gap-1 md:gap-2">

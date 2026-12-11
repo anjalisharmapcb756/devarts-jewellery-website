@@ -18,9 +18,9 @@ type InfoContent = {
 const infoPages: Record<string, InfoContent> = {
   "our-story": {
     title: "Our Story",
-    eyebrow: "The House of Auréa",
+    eyebrow: "The House of Devarts",
     description:
-      "Auréa is a quiet-luxury jewellery house devoted to pieces that feel personal, considered and enduring.",
+      "Devarts is a quiet-luxury jewellery house devoted to pieces that feel personal, considered and enduring.",
     sections: [
       {
         heading: "Our point of view",
@@ -44,7 +44,7 @@ const infoPages: Record<string, InfoContent> = {
     sections: [
       {
         heading: "Email",
-        body: "Write to care@aurea.example and we will respond within one business day. For order-related queries, please include your order number.",
+        body: "Write to care@devarts.example and we will respond within one business day. For order-related queries, please include your order number.",
       },
       {
         heading: "Studio hours",
@@ -80,7 +80,7 @@ const infoPages: Record<string, InfoContent> = {
     title: "Returns & Exchange",
     eyebrow: "Client Care",
     description:
-      "We want every Auréa piece to feel right. If it does not, our team will help you find the right outcome.",
+      "We want every Devarts piece to feel right. If it does not, our team will help you find the right outcome.",
     sections: [
       {
         heading: "Return window",
@@ -92,13 +92,13 @@ const infoPages: Record<string, InfoContent> = {
       },
       {
         heading: "How to begin",
-        body: "Email care@aurea.example with your order number and the reason for return. We will share the next steps and arrange reverse pickup where available.",
+        body: "Email care@devarts.example with your order number and the reason for return. We will share the next steps and arrange reverse pickup where available.",
       },
     ],
   },
   care: {
     title: "Jewellery Care",
-    eyebrow: "The Auréa Guide",
+    eyebrow: "The Devarts Guide",
     description:
       "A few simple habits will keep your fine jewellery beautiful for generations.",
     sections: [
@@ -139,7 +139,7 @@ const infoPages: Record<string, InfoContent> = {
     title: "Privacy Policy",
     eyebrow: "Legal",
     description:
-      "This policy explains what information Auréa collects and how we use it.",
+      "This policy explains what information Devarts collects and how we use it.",
     sections: [
       {
         heading: "Information we collect",
@@ -151,14 +151,14 @@ const infoPages: Record<string, InfoContent> = {
       },
       {
         heading: "Your choices",
-        body: "You may request access, correction or deletion of your personal information by emailing care@aurea.example. Newsletter subscribers can unsubscribe using the link in any email.",
+        body: "You may request access, correction or deletion of your personal information by emailing care@devarts.example. Newsletter subscribers can unsubscribe using the link in any email.",
       },
     ],
   },
   terms: {
     title: "Terms & Conditions",
     eyebrow: "Legal",
-    description: "The terms that apply to purchases made through the Auréa storefront.",
+    description: "The terms that apply to purchases made through the Devarts storefront.",
     sections: [
       {
         heading: "Pricing",
@@ -170,7 +170,7 @@ const infoPages: Record<string, InfoContent> = {
       },
       {
         heading: "Ownership",
-        body: "Product imagery, copy and designs on this site belong to Auréa or its licensors and may not be reproduced without written permission.",
+        body: "Product imagery, copy and designs on this site belong to Devarts or its licensors and may not be reproduced without written permission.",
       },
     ],
   },

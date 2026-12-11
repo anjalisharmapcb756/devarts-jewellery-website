@@ -1,6 +1,6 @@
-export const siteName = "Vara";
+export const siteName = "Devarts";
 export const siteDescription =
-  "Discover Vara, a premium Indian luxury jewellery destination for rings, earrings, necklaces, bracelets, engagement and wedding jewellery.";
+  "Discover Devarts, a premium Indian luxury jewellery destination for rings, earrings, necklaces, bracelets, engagement and wedding jewellery.";
 
 export function getSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL;

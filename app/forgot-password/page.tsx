@@ -7,7 +7,7 @@ export const instant = false;
 
 export const metadata: Metadata = {
   title: "Forgot Password",
-  description: "Reset your Vara account password.",
+  description: "Reset your Devarts account password.",
   robots: noIndex,
 };
 

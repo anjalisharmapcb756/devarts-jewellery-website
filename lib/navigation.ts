@@ -171,7 +171,7 @@ export const mainNavigation: NavItem[] = [
       {
         title: "Signature Edits",
         links: [
-          { label: "Auréa Edit", href: "/collections" },
+          { label: "Devarts Edit", href: "/collections" },
           { label: "Bridal", href: "/products/wedding-jewellery" },
           { label: "Everyday", href: "/products" },
           { label: "Gifting", href: "/products" },
@@ -188,7 +188,7 @@ export const mainNavigation: NavItem[] = [
       },
     ],
     featured: {
-      title: "The Auréa Edit",
+      title: "The Devarts Edit",
       description: "A curated portrait of the house's most loved pieces.",
       href: "/collections",
       image: "/images/references/7.jpg",

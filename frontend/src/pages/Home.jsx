@@ -36,7 +36,7 @@ const promises = [
 const testimonials = [
   { quote: "The craftsmanship is exquisite. My ring feels timeless, elegant, and beautifully personal.", name: "Ananya S.", city: "Mumbai" },
   { quote: "From packaging to finish, every detail felt luxurious. The necklace is even more stunning in person.", name: "Meera K.", city: "Bengaluru" },
-  { quote: "Vara made gifting effortless. The design is refined and the quality truly stands out.", name: "Riya P.", city: "Delhi" },
+  { quote: "Devarts made gifting effortless. The design is refined and the quality truly stands out.", name: "Riya P.", city: "Delhi" },
 ];
 
 const GALLERY_IMAGES = [
@@ -117,7 +117,7 @@ export default function Home() {
       setSubscribeStatus({
         loading: false,
         ok: true,
-        message: data?.message || "Thank you for subscribing. Welcome to Vara.",
+        message: data?.message || "Thank you for subscribing. Welcome to Devarts.",
       });
       setSubscribeEmail("");
     } catch (err) {
@@ -149,7 +149,7 @@ export default function Home() {
           <div className="relative overflow-hidden bg-[#efe7da]" style={{ height: "clamp(320px, 46vw, 620px)" }}>
             <img
               src="/images/references/11.jpg"
-              alt="Vara luxury jewellery"
+              alt="Devarts luxury jewellery"
               className="h-full w-full object-cover"
               onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/images/fallback/1.svg"; }}
             />
@@ -160,9 +160,9 @@ export default function Home() {
       <section className="border-y border-border bg-white">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-8 sm:px-6 md:grid-cols-3">
           {[
-            ["/images/banner/National%20award%20(2).png", "Vara national award recognition banner"],
-            ["/images/banner/State%20Award%2002-03.jpg", "Vara state award recognition banner"],
-            ["/images/banner/state-awards-hd-2026.png", "Vara state awards banner"],
+            ["/images/banner/National%20award%20(2).png", "Devarts national award recognition banner"],
+            ["/images/banner/State%20Award%2002-03.jpg", "Devarts state award recognition banner"],
+            ["/images/banner/state-awards-hd-2026.png", "Devarts state awards banner"],
           ].map(([src, alt]) => (
             <div key={src} className="overflow-hidden border border-border bg-surface-muted">
               <img src={src} alt={alt} className="h-full w-full object-cover" />
@@ -253,7 +253,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-        <SectionHead eyebrow="Why Choose Us" title="The Vara promise" text="Luxury is not only how jewellery looks, but how thoughtfully it is made and cared for." center />
+        <SectionHead eyebrow="Why Choose Us" title="The Devarts promise" text="Luxury is not only how jewellery looks, but how thoughtfully it is made and cared for." center />
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {promises.map((p) => (
             <div key={p.no} className="border border-border p-6">
@@ -267,7 +267,7 @@ export default function Home() {
 
       <section className="bg-surface-muted/40 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHead eyebrow="Customer Testimonials" title="Cherished by those who wear it" text="Stories from clients who found their perfect piece with Vara." center />
+          <SectionHead eyebrow="Customer Testimonials" title="Cherished by those who wear it" text="Stories from clients who found their perfect piece with Devarts." center />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
               <blockquote key={t.name} className="border border-border bg-white p-6">
@@ -284,7 +284,7 @@ export default function Home() {
           <div className="text-center">
             <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Our Legacy</p>
             <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Gallery & Recognition</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted">A glimpse into our craftsmanship, awards, and milestones that define the Vara journey.</p>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted">A glimpse into our craftsmanship, awards, and milestones that define the Devarts journey.</p>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {GALLERY_IMAGES.map((img, i) => (
@@ -302,7 +302,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24 text-center">
         <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Newsletter</p>
-        <h2 className="mt-3 font-display text-4xl sm:text-5xl">Enter the world of Vara</h2>
+        <h2 className="mt-3 font-display text-4xl sm:text-5xl">Enter the world of Devarts</h2>
         <p className="mt-4 text-muted">Receive early access to new collections, private offers, and stories from our atelier.</p>
         <form className="mt-8 flex flex-col gap-3 sm:flex-row" onSubmit={onSubscribe}>
           <label htmlFor="newsletter-email" className="sr-only">Email address</label>

@@ -22,7 +22,7 @@ export type SearchBoxProps = {
 
 export function SearchBox({
   name = "q",
-  placeholder = "Search Auréa",
+  placeholder = "Search Devarts",
   label = "Search products",
   defaultValue = "",
   value,

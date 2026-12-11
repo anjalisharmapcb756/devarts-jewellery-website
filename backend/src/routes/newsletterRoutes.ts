@@ -28,7 +28,7 @@ router.post("/subscribe", asyncHandler(async (req, res) => {
 
   res.status(201).json({
     ok: true,
-    message: "Thank you for subscribing. Welcome to Vara.",
+    message: "Thank you for subscribing. Welcome to Devarts.",
   });
 }));
 

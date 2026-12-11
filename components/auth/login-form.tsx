@@ -85,7 +85,7 @@ export function LoginForm() {
       </button>
 
       <p className="text-sm text-muted">
-        New to Vara? <AuthLink href="/register">Create an account</AuthLink>
+        New to Devarts? <AuthLink href="/register">Create an account</AuthLink>
       </p>
     </form>
   );

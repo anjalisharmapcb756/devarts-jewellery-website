@@ -12,7 +12,7 @@ export function HeroSection() {
             <div className="flex items-center gap-4">
               <span className="h-px w-10 bg-accent" aria-hidden="true" />
               <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
-                The Auréa Edit · 2026
+                The Devarts Edit · 2026
               </p>
             </div>
 

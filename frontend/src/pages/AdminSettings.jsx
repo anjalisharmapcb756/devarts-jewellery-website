@@ -3,14 +3,14 @@ import { apiFetch } from "../lib/api";
 import AdminNav from "../components/admin/AdminNav";
 
 export default function AdminSettings() {
-  const [settings, setSettings] = useState({ siteName: "Vara", currency: "INR" });
+  const [settings, setSettings] = useState({ siteName: "Devarts", currency: "INR" });
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
-  useEffect(() => { apiFetch("/admin/settings").then((d) => setSettings(d || { siteName: "Vara", currency: "INR" })).catch(() => {}); }, []);
+  useEffect(() => { apiFetch("/admin/settings").then((d) => setSettings(d || { siteName: "Devarts", currency: "INR" })).catch(() => {}); }, []);
   const save = async (e) => { e.preventDefault(); setErr(""); setMsg(""); try { await apiFetch("/admin/settings", { method: "PUT", body: JSON.stringify(settings) }); setMsg("Settings saved."); } catch (e2) { setErr(e2.message); } };
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Vara Admin</p>
+      <p className="text-[11px] uppercase tracking-[0.28em] text-accent">Devarts Admin</p>
       <h1 className="mt-2 font-display text-4xl">Settings</h1>
       <AdminNav />
       {err && <p className="mt-4 text-sm text-[#8a4b4b]">{err}</p>}

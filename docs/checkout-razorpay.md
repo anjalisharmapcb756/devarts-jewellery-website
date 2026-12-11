@@ -1,4 +1,4 @@
-# Checkout & Razorpay Setup (Vara)
+# Checkout & Razorpay Setup (Devarts)
 
 ## Environment Variables
 

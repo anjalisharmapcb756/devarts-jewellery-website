@@ -187,7 +187,7 @@ export default function Checkout() {
         key: data.keyId,
         amount: data.amount,
         currency: data.currency,
-        name: "Vara Jewellery",
+        name: "Devarts Jewellery",
         description: `Order ${data.orderNumber}`,
         order_id: data.razorpayOrderId,
         prefill: { email: contact.email, contact: contact.phone, name: shipping.fullName },

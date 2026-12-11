@@ -1,4 +1,4 @@
-# Auréa Design System
+# Devarts Design System
 
 This document describes the root Next.js design-system foundation. It is intentionally scoped to tokens and reusable primitives; page content, layouts and copy have not been redesigned.
 

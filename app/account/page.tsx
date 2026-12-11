@@ -19,7 +19,7 @@ export default function AccountPage() {
           My Account
         </p>
         <h1 className="mt-4 font-display text-4xl tracking-tight text-foreground sm:text-5xl">
-          Your Vara Account
+          Your Devarts Account
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
           Manage your profile, saved addresses, and order history.
