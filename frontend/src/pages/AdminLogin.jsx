@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-
+import { useAdminAuth } from "../context/AdminAuthContext";
 export default function AdminLogin() {
-  const { login } = useAuth();
+const { login } = useAdminAuth();
   const nav = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -13,7 +12,7 @@ export default function AdminLogin() {
     e.preventDefault(); setError(""); setLoading(true);
     try {
       const data = await login(email, password);
-      if (data?.user?.role !== "admin") { setError("Admin access required."); return; }
+      if (!data?.admin) { setError("Admin access required."); return; }
       nav("/admin");
     } catch (err) { setError(err.message || "Login failed"); }
     finally { setLoading(false); }

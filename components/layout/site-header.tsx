@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -49,11 +49,13 @@ function HeaderActionLink({
   label,
   icon,
   count = 0,
+  className = "",
 }: {
   href: string;
   label: string;
   icon: ReactNode;
   count?: number;
+  className?: string;
 }) {
   return (
     <IconButtonLink
@@ -61,7 +63,7 @@ function HeaderActionLink({
       label={`${label}, ${count} items`}
       variant="ghost"
       size="sm"
-      className="relative"
+      className={`relative ${className}`.trim()}
     >
       {icon}
       <CounterBadge count={count} />
@@ -102,7 +104,7 @@ function MegaMenu({
                 <p className={eyebrowClass}>{column.title}</p>
                 <ul className="mt-5 space-y-3">
                   {column.links.map((link) => (
-                    <li key={link.label}>
+                    <li key={`${column.title}-${link.label}-${link.href}`}>
                       <Link
                         href={link.href}
                         className={`block text-body-sm text-muted ${luxuryTransition} hover:text-accent-text`}
@@ -127,7 +129,7 @@ function MegaMenu({
                   className="object-cover transition duration-[var(--duration-reveal)] ease-luxury group-hover/feature:scale-[1.03]"
                 />
                 <Badge variant="dark" className="absolute left-4 top-4">
-                  Editor&apos;s pick
+                  Featured
                 </Badge>
               </div>
               <p className="mt-5 font-display text-card-title tracking-display text-foreground">
@@ -177,7 +179,7 @@ function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void })
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search rings, necklaces, gifts..."
+          placeholder="Search rings, necklaces, bracelets..."
           className="w-full bg-transparent text-body-lg text-foreground outline-none placeholder:text-muted"
         />
         <Button type="submit" variant="secondary" size="sm">
@@ -189,10 +191,11 @@ function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void })
         <p className={eyebrowClass}>Popular searches</p>
         <div className="mt-4 flex flex-wrap gap-3">
           {[
-            { label: "Diamond Rings", href: "/products/rings" },
-            { label: "Pearl Necklaces", href: "/products/necklaces" },
-            { label: "Bridal", href: "/products/wedding-jewellery" },
-            { label: "Gifts", href: "/products" },
+            { label: "Rings", href: "/products/rings" },
+            { label: "Earrings", href: "/products/earrings" },
+            { label: "Necklaces", href: "/products/necklaces" },
+            { label: "Bracelets", href: "/products/bracelets" },
+            { label: "Wedding", href: "/products/wedding-jewellery" },
           ].map((term) => (
             <Link
               key={term.label}
@@ -226,19 +229,19 @@ function MobileMenu({
     <div id="mobile-menu" className="border-t border-border bg-surface md:hidden">
       <Container className="py-6">
         <nav aria-label="Mobile navigation">
-          <ul className="space-y-4">
+          <ul className="space-y-1">
             {mainNavigation.map((item) => {
               const hasMenu = Boolean(item.columns?.length || item.featured);
               const sectionKey = `mobile-${item.label}`;
               const expanded = activeSection === sectionKey;
 
               return (
-                <li key={item.label} className="border-b border-border/70 pb-4">
-                  <div className="flex items-center justify-between gap-4">
+                <li key={item.label} className="border-b border-border/70 py-1">
+                  <div className="flex min-h-12 items-center justify-between gap-4">
                     <Link
                       href={item.href}
                       onClick={onClose}
-                      className="font-display text-card-title tracking-display text-foreground"
+                      className="flex-1 py-3 font-display text-[1.35rem] tracking-display text-foreground"
                     >
                       {item.label}
                     </Link>
@@ -261,17 +264,17 @@ function MobileMenu({
                   </div>
 
                   {hasMenu && expanded ? (
-                    <div id={`${sectionKey}-panel`} className="mt-4 grid gap-5">
+                    <div id={`${sectionKey}-panel`} className="mb-4 mt-2 grid gap-5">
                       {item.columns?.map((column) => (
                         <div key={column.title}>
                           <p className={eyebrowClass}>{column.title}</p>
                           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                             {column.links.map((link) => (
-                              <li key={link.label}>
+                              <li key={`${column.title}-${link.label}-${link.href}`}>
                                 <Link
                                   href={link.href}
                                   onClick={onClose}
-                                  className="text-body-sm text-muted"
+                                  className="block py-1.5 text-body-sm text-muted"
                                 >
                                   {link.label}
                                 </Link>
@@ -311,6 +314,9 @@ function MobileMenu({
             </ButtonLink>
             <ButtonLink href="/wishlist" variant="ghost" onClick={onClose}>
               Wishlist
+            </ButtonLink>
+            <ButtonLink href="/cart" variant="ghost" onClick={onClose}>
+              Shopping bag
             </ButtonLink>
           </div>
         </nav>
@@ -393,16 +399,16 @@ export function SiteHeader() {
   return (
     <>
       <div className="bg-foreground text-on-dark">
-        <Container className="flex h-8 items-center justify-center text-center">
-          <p className="text-eyebrow font-medium tracking-label uppercase">
-            Complimentary insured shipping &middot; Ethically sourced gems
+        <Container className="flex min-h-9 items-center justify-center py-2 text-center">
+          <p className="text-[11px] font-medium tracking-[0.18em] uppercase sm:text-eyebrow">
+            Complimentary insured shipping on qualifying orders &middot; Certified natural gemstones
           </p>
         </Container>
       </div>
 
       <header
         className={[
-          "sticky top-0 z-[var(--z-header)] border-b border-border bg-surface/95 backdrop-blur",
+          "sticky top-0 z-[var(--z-header)] border-b border-border bg-surface/96 backdrop-blur",
           "transition-[transform,box-shadow] duration-[var(--duration-base)] ease-luxury",
           scrolled ? "shadow-card" : "",
           headerHidden ? "-translate-y-full" : "translate-y-0",
@@ -412,7 +418,7 @@ export function SiteHeader() {
         onMouseLeave={() => setActiveMenu(null)}
       >
         <Container>
-          <div className="grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <div className="grid min-h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-4 py-2">
             <div className="flex items-center gap-1 md:gap-2">
               <IconButton
                 label={mobileOpen ? "Close menu" : "Open menu"}
@@ -433,13 +439,26 @@ export function SiteHeader() {
               >
                 <SearchIcon className="h-5 w-5" />
               </IconButton>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className={`hidden items-center gap-2 px-2 py-2 text-caption tracking-label text-muted uppercase md:inline-flex ${luxuryTransition} hover:text-accent-text ${focusRing}`}
+              >
+                Search
+              </button>
             </div>
 
             <Link
               href="/"
-              className="text-center font-display text-display-sm tracking-display text-foreground"
+              aria-label="DEVARTS home"
+              className={`inline-flex items-center gap-3 justify-self-center ${focusRing}`}
             >
-              DEVARTS
+              <span className="relative hidden h-9 w-9 overflow-hidden rounded-control border border-border bg-surface-muted sm:block">
+                <Image src="/icon.svg" alt="" fill sizes="36px" className="object-cover" />
+              </span>
+              <span className="font-display text-[2rem] leading-none tracking-display text-foreground sm:text-display-sm">
+                DEVARTS
+              </span>
             </Link>
 
             <div className="flex items-center justify-end gap-1 md:gap-2">
@@ -479,11 +498,11 @@ export function SiteHeader() {
               }
             }}
           >
-            <ul className="flex items-center justify-center gap-8 lg:gap-10">
+            <ul className="flex items-center justify-center gap-7 lg:gap-9">
               {mainNavigation.map((item) => {
                 const hasMenu = Boolean(item.columns?.length || item.featured);
-                const menuId = `mega-${item.label.toLowerCase()}`;
-                const triggerId = `nav-${item.label.toLowerCase()}`;
+                const menuId = `mega-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+                const triggerId = `nav-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                 const open = activeMenu === item.label;
 
                 return (
@@ -493,7 +512,7 @@ export function SiteHeader() {
                     onMouseEnter={() => hasMenu && setActiveMenu(item.label)}
                     onMouseLeave={() => hasMenu && setActiveMenu(null)}
                   >
-                    <div className="flex items-center">
+                    <div className="flex items-center py-3.5">
                       <Link
                         id={triggerId}
                         href={item.href}
@@ -502,7 +521,7 @@ export function SiteHeader() {
                         aria-expanded={hasMenu ? open : undefined}
                         aria-controls={hasMenu ? menuId : undefined}
                         className={[
-                          "text-caption font-medium tracking-label uppercase",
+                          "text-[12px] font-medium tracking-[0.14em] uppercase whitespace-nowrap",
                           luxuryTransition,
                           open ? "text-accent-text" : "text-muted hover:text-accent-text",
                         ].join(" ")}

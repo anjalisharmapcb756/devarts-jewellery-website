@@ -1,6 +1,4 @@
-"use client";
-
-import { jewelleryTypes, gemstones, metalTypes, occasions } from "@/lib/data/products";
+﻿"use client";
 
 export type Filters = {
   jewelleryType: string[];
@@ -20,18 +18,29 @@ export const defaultFilters: Filters = {
   availability: [],
 };
 
-const priceRanges = [
-  { label: "Under ₹50,000", value: "0-50000" },
-  { label: "₹50,000 – ₹1,00,000", value: "50000-100000" },
-  { label: "₹1,00,000 – ₹1,50,000", value: "100000-150000" },
-  { label: "Above ₹1,50,000", value: "150000-" },
-];
+export type FilterOptions = {
+  jewelleryTypes: string[];
+  metals: string[];
+  gemstones: string[];
+  occasions: string[];
+  priceRanges: Array<{ label: string; value: string }>;
+  hasInStock: boolean;
+  hasOutOfStock: boolean;
+};
 
 type FilterSidebarProps = {
   filters: Filters;
   onChange: (filters: Filters) => void;
   lockedCategory?: string;
+  options?: FilterOptions;
 };
+
+const fallbackPriceRanges = [
+  { label: "Under ₹50,000", value: "0-50000" },
+  { label: "₹50,000 – ₹1,00,000", value: "50000-100000" },
+  { label: "₹1,00,000 – ₹2,00,000", value: "100000-200000" },
+  { label: "Above ₹2,00,000", value: "200000-" },
+];
 
 function CheckboxGroup({
   title,
@@ -44,6 +53,7 @@ function CheckboxGroup({
   selected: string[];
   onToggle: (value: string) => void;
 }) {
+  if (!options.length) return null;
   return (
     <div className="border-b border-border py-6">
       <p className="text-xs font-medium tracking-[0.22em] text-foreground uppercase">{title}</p>
@@ -64,7 +74,7 @@ function CheckboxGroup({
   );
 }
 
-export function FilterSidebar({ filters, onChange, lockedCategory }: FilterSidebarProps) {
+export function FilterSidebar({ filters, onChange, lockedCategory, options }: FilterSidebarProps) {
   const toggle = (key: keyof Filters, value: string) => {
     const current = filters[key];
     if (Array.isArray(current)) {
@@ -72,6 +82,12 @@ export function FilterSidebar({ filters, onChange, lockedCategory }: FilterSideb
       onChange({ ...filters, [key]: next });
     }
   };
+
+  const priceRanges = options?.priceRanges?.length ? options.priceRanges : fallbackPriceRanges;
+  const availabilityOptions = [
+    ...(options?.hasInStock !== false ? ["In Stock"] : []),
+    ...(options?.hasOutOfStock ? ["Out of Stock"] : []),
+  ];
 
   return (
     <aside className="lg:sticky lg:top-32 lg:self-start">
@@ -87,7 +103,7 @@ export function FilterSidebar({ filters, onChange, lockedCategory }: FilterSideb
       </div>
 
       {!lockedCategory ? (
-        <CheckboxGroup title="Jewellery Type" options={jewelleryTypes} selected={filters.jewelleryType} onToggle={(v) => toggle("jewelleryType", v)} />
+        <CheckboxGroup title="Category" options={options?.jewelleryTypes ?? []} selected={filters.jewelleryType} onToggle={(v) => toggle("jewelleryType", v)} />
       ) : null}
 
       <div className="border-b border-border py-6">
@@ -113,10 +129,14 @@ export function FilterSidebar({ filters, onChange, lockedCategory }: FilterSideb
         </div>
       </div>
 
-      <CheckboxGroup title="Gemstone" options={gemstones} selected={filters.gemstone} onToggle={(v) => toggle("gemstone", v)} />
-      <CheckboxGroup title="Metal Type" options={metalTypes} selected={filters.metal} onToggle={(v) => toggle("metal", v)} />
-      <CheckboxGroup title="Occasion" options={occasions} selected={filters.occasion} onToggle={(v) => toggle("occasion", v)} />
-      <CheckboxGroup title="Availability" options={["In Stock", "Out of Stock"]} selected={filters.availability} onToggle={(v) => toggle("availability", v)} />
+      <CheckboxGroup title="Material" options={options?.metals ?? []} selected={filters.metal} onToggle={(v) => toggle("metal", v)} />
+      {options?.gemstones?.length ? (
+        <CheckboxGroup title="Gemstone" options={options.gemstones} selected={filters.gemstone} onToggle={(v) => toggle("gemstone", v)} />
+      ) : null}
+      {options?.occasions?.length ? (
+        <CheckboxGroup title="Occasion" options={options.occasions} selected={filters.occasion} onToggle={(v) => toggle("occasion", v)} />
+      ) : null}
+      <CheckboxGroup title="Availability" options={availabilityOptions.length ? availabilityOptions : ["In Stock", "Out of Stock"]} selected={filters.availability} onToggle={(v) => toggle("availability", v)} />
     </aside>
   );
 }

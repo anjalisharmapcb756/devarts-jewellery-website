@@ -247,7 +247,7 @@ const checkoutInput = z.object({
   items: z.array(z.object({
     productId: z.union([z.string(), z.number()]).transform(String),
     quantity: z.coerce.number().int().positive().max(20),
-    selection: z.record(z.unknown()).optional(),
+    selection: z.record(z.string(), z.unknown()).optional(),
   })).min(1, "Cart is empty.").max(50, "Too many items in cart."),
   couponCode: z.string().trim().max(40).optional().nullable(),
   contact: z.object({

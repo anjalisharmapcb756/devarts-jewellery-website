@@ -1,4 +1,4 @@
-export type NavItem = {
+﻿export type NavItem = {
   label: string;
   href: string;
   featured?: {
@@ -21,26 +21,25 @@ export const mainNavigation: NavItem[] = [
       {
         title: "Shop Rings",
         links: [
-          { label: "Diamond Rings", href: "/products/rings" },
-          { label: "Solitaire Rings", href: "/products/rings" },
-          { label: "Halo Rings", href: "/products/rings" },
           { label: "All Rings", href: "/products/rings" },
+          { label: "Engagement Rings", href: "/products/engagement-rings" },
+          { label: "Wedding Rings", href: "/products/wedding-jewellery" },
+          { label: "Diamond Rings", href: "/products/rings" },
         ],
       },
       {
-        title: "Occasions",
+        title: "Discover",
         links: [
-          { label: "Engagement", href: "/products/engagement-rings" },
-          { label: "Wedding", href: "/products/wedding-jewellery" },
-          { label: "Everyday", href: "/products/rings" },
-          { label: "Gifting", href: "/products" },
+          { label: "Bestsellers", href: "/#best-sellers" },
+          { label: "New Arrivals", href: "/#new-arrivals" },
+          { label: "All Jewellery", href: "/products" },
         ],
       },
     ],
     featured: {
-      title: "The Aurora Ring",
-      description: "A luminous signature setting, crafted to be remembered.",
-      href: "/products/aurora-diamond-ring",
+      title: "The Ring Edit",
+      description: "Signatures made for the moments that matter.",
+      href: "/products/rings",
       image: "/images/references/1.jpg",
     },
   },
@@ -51,25 +50,24 @@ export const mainNavigation: NavItem[] = [
       {
         title: "Shop Earrings",
         links: [
-          { label: "Studs", href: "/products/earrings" },
-          { label: "Drops", href: "/products/earrings" },
-          { label: "Hoops", href: "/products/earrings" },
           { label: "All Earrings", href: "/products/earrings" },
+          { label: "Studs & Drops", href: "/products/earrings" },
+          { label: "Everyday Earrings", href: "/products/earrings" },
+          { label: "Statement Earrings", href: "/products/earrings" },
         ],
       },
       {
-        title: "Occasions",
+        title: "Discover",
         links: [
-          { label: "Everyday Elegance", href: "/products/earrings" },
-          { label: "Bridal", href: "/products/wedding-jewellery" },
-          { label: "Gifting", href: "/products" },
-          { label: "New Arrivals", href: "/#new-arrivals" },
+          { label: "Bestsellers", href: "/#best-sellers" },
+          { label: "Wedding Jewellery", href: "/products/wedding-jewellery" },
+          { label: "All Jewellery", href: "/products" },
         ],
       },
     ],
     featured: {
-      title: "Pearl & Light",
-      description: "Soft lustre, refined for every hour of the day.",
+      title: "Light & Lustre",
+      description: "Refined earrings for every hour of the day.",
       href: "/products/earrings",
       image: "/images/references/4.jpg",
     },
@@ -81,27 +79,55 @@ export const mainNavigation: NavItem[] = [
       {
         title: "Shop Necklaces",
         links: [
-          { label: "Pendants", href: "/products/necklaces" },
+          { label: "All Necklaces", href: "/products/necklaces" },
           { label: "Diamond Necklaces", href: "/products/necklaces" },
           { label: "Pearl Necklaces", href: "/products/necklaces" },
-          { label: "All Necklaces", href: "/products/necklaces" },
+          { label: "Everyday Necklaces", href: "/products/necklaces" },
         ],
       },
       {
-        title: "Occasions",
+        title: "Discover",
         links: [
-          { label: "Everyday Elegance", href: "/products/necklaces" },
-          { label: "Wedding", href: "/products/wedding-jewellery" },
-          { label: "Gifting", href: "/products" },
-          { label: "New Arrivals", href: "/#new-arrivals" },
+          { label: "Pendants", href: "/products/necklaces" },
+          { label: "Wedding Jewellery", href: "/products/wedding-jewellery" },
+          { label: "All Jewellery", href: "/products" },
         ],
       },
     ],
     featured: {
       title: "The Celeste Pendant",
-      description: "Luminous pearls, refined for every moment.",
+      description: "A luminous layer, close to the heart.",
       href: "/products/celeste-pearl-pendant",
       image: "/images/references/2.jpg",
+    },
+  },
+  {
+    label: "Pendants",
+    href: "/products/necklaces",
+    columns: [
+      {
+        title: "Shop Pendants",
+        links: [
+          { label: "All Pendants", href: "/products/necklaces" },
+          { label: "Diamond Pendants", href: "/products/necklaces" },
+          { label: "Pearl Pendants", href: "/products/necklaces" },
+          { label: "Gift Pendants", href: "/products/necklaces" },
+        ],
+      },
+      {
+        title: "Discover",
+        links: [
+          { label: "Necklaces", href: "/products/necklaces" },
+          { label: "Bestsellers", href: "/#best-sellers" },
+          { label: "All Jewellery", href: "/products" },
+        ],
+      },
+    ],
+    featured: {
+      title: "A Personal Detail",
+      description: "Small treasures with lasting meaning.",
+      href: "/products/necklaces",
+      image: "/images/references/8.jpg",
     },
   },
   {
@@ -111,19 +137,18 @@ export const mainNavigation: NavItem[] = [
       {
         title: "Shop Bracelets",
         links: [
+          { label: "All Bracelets", href: "/products/bracelets" },
+          { label: "Gold Bracelets", href: "/products/bracelets" },
           { label: "Tennis Bracelets", href: "/products/bracelets" },
           { label: "Bangles", href: "/products/bracelets" },
-          { label: "Gold Bracelets", href: "/products/bracelets" },
-          { label: "All Bracelets", href: "/products/bracelets" },
         ],
       },
       {
-        title: "Occasions",
+        title: "Discover",
         links: [
-          { label: "Everyday Elegance", href: "/products/bracelets" },
-          { label: "Bridal", href: "/products/wedding-jewellery" },
-          { label: "Gifting", href: "/products" },
-          { label: "New Arrivals", href: "/#new-arrivals" },
+          { label: "Bestsellers", href: "/#best-sellers" },
+          { label: "Wedding Jewellery", href: "/products/wedding-jewellery" },
+          { label: "All Jewellery", href: "/products" },
         ],
       },
     ],
@@ -135,46 +160,16 @@ export const mainNavigation: NavItem[] = [
     },
   },
   {
-    label: "Engagement",
-    href: "/products/engagement-rings",
-    columns: [
-      {
-        title: "Engagement Rings",
-        links: [
-          { label: "Solitaire", href: "/products/engagement-rings" },
-          { label: "Halo", href: "/products/engagement-rings" },
-          { label: "Vintage", href: "/products/engagement-rings" },
-          { label: "All Engagement Rings", href: "/products/engagement-rings" },
-        ],
-      },
-      {
-        title: "The Journey",
-        links: [
-          { label: "Wedding Jewellery", href: "/products/wedding-jewellery" },
-          { label: "Rings", href: "/products/rings" },
-          { label: "Collections", href: "/collections" },
-          { label: "Our Story", href: "/info/our-story" },
-        ],
-      },
-    ],
-    featured: {
-      title: "Forever, Reimagined",
-      description: "Heirloom-quality rings for a lifetime of moments.",
-      href: "/products/engagement-rings",
-      image: "/images/references/6.jpg",
-    },
-  },
-  {
     label: "Collections",
     href: "/collections",
     columns: [
       {
-        title: "Signature Edits",
+        title: "Collections",
         links: [
-          { label: "Devarts Edit", href: "/collections" },
-          { label: "Bridal", href: "/products/wedding-jewellery" },
-          { label: "Everyday", href: "/products" },
-          { label: "Gifting", href: "/products" },
+          { label: "All Collections", href: "/collections" },
+          { label: "Wedding Jewellery", href: "/products/wedding-jewellery" },
+          { label: "Engagement Rings", href: "/products/engagement-rings" },
+          { label: "Bestsellers", href: "/#best-sellers" },
         ],
       },
       {
@@ -183,7 +178,6 @@ export const mainNavigation: NavItem[] = [
           { label: "All Jewellery", href: "/products" },
           { label: "New Arrivals", href: "/#new-arrivals" },
           { label: "Gallery", href: "/gallery" },
-          { label: "Our Story", href: "/info/our-story" },
         ],
       },
     ],
@@ -195,33 +189,33 @@ export const mainNavigation: NavItem[] = [
     },
   },
   {
-    label: "New Arrivals",
-    href: "/#new-arrivals",
+    label: "About DEVARTS",
+    href: "/info/our-story",
     columns: [
       {
-        title: "Just In",
+        title: "The House",
         links: [
-          { label: "New Arrivals", href: "/#new-arrivals" },
-          { label: "New Rings", href: "/products/rings" },
-          { label: "New Necklaces", href: "/products/necklaces" },
-          { label: "New Earrings", href: "/products/earrings" },
+          { label: "Our Story", href: "/info/our-story" },
+          { label: "Craftsmanship", href: "/info/our-story" },
+          { label: "Gallery", href: "/gallery" },
+          { label: "Contact Us", href: "/info/contact" },
         ],
       },
       {
-        title: "Discover",
+        title: "Customer Care",
         links: [
-          { label: "Collections", href: "/collections" },
-          { label: "Engagement", href: "/products/engagement-rings" },
-          { label: "Bracelets", href: "/products/bracelets" },
-          { label: "All Jewellery", href: "/products" },
+          { label: "Shipping Information", href: "/info/shipping" },
+          { label: "Returns & Exchange", href: "/info/returns" },
+          { label: "Jewellery Care", href: "/info/care" },
+          { label: "FAQs", href: "/info/faqs" },
         ],
       },
     ],
     featured: {
-      title: "Fresh from the Atelier",
-      description: "The latest expressions of quiet luxury.",
-      href: "/#new-arrivals",
-      image: "/images/references/8.jpg",
+      title: "Made with Intention",
+      description: "Discover the story and craft behind Devarts.",
+      href: "/info/our-story",
+      image: "/images/references/11.jpg",
     },
   },
 ];

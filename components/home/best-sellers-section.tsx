@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/ui/design-system/button";
+﻿import { ButtonLink } from "@/components/ui/design-system/button";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -46,21 +46,21 @@ export async function BestSellersSection() {
   return (
     <section
       id="best-sellers"
-      className="bg-surface py-20 sm:py-24"
+      className="bg-background py-20 sm:py-24"
       aria-labelledby="best-sellers-heading"
     >
       <span id="new-arrivals" className="block scroll-mt-28" aria-hidden="true" />
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow="Best Sellers"
-            title="Most loved by our clientele"
-            description="The pieces that quietly become favourites, chosen for brilliance and ease of wear."
+            eyebrow="Bestsellers"
+            title="Loved, chosen, cherished"
+            description="Discover the pieces our clients return to — crafted with brilliance, designed for every day and every occasion."
             align="left"
             className="max-w-2xl"
           />
           <ButtonLink href="/products" variant="link" className="self-start sm:self-auto">
-            Shop all pieces
+            Shop all jewellery
             <ArrowRightIcon className="h-4 w-4" />
           </ButtonLink>
         </div>

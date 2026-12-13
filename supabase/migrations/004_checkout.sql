@@ -1,4 +1,4 @@
--- Checkout, payments, coupons, and transaction records
+﻿-- Checkout, payments, coupons, and transaction records
 -- Execute after 003_seed.sql
 
 begin;
@@ -93,7 +93,8 @@ for all using (public.is_admin()) with check (public.is_admin());
 
 -- Seed a test coupon
 insert into public.coupons (code, description, discount_type, discount_value, min_order_inr, max_discount_inr, is_active)
-values ('VARA10', '10% off on orders above ₹50,000', 'percentage', 10, 50000, 10000, true)
+values ('DEVARTS10', '10% off on orders above â‚¹50,000', 'percentage', 10, 50000, 10000, true)
 on conflict (code) do update set description=excluded.description, discount_type=excluded.discount_type, discount_value=excluded.discount_value, min_order_inr=excluded.min_order_inr, max_discount_inr=excluded.max_discount_inr, is_active=excluded.is_active;
 
 commit;
+

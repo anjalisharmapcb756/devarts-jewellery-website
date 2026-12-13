@@ -1,4 +1,4 @@
-export type Category = {
+﻿export type Category = {
   name: string;
   href: string;
   image: string;
@@ -19,40 +19,53 @@ export type Collection = {
   index: string;
 };
 
+export type Occasion = {
+  name: string;
+  href: string;
+  image: string;
+  description: string;
+};
+
 const ref = (n: number) => `/images/references/${n}.jpg`;
 const photo = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=85`;
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`;
 
 export const categories: Category[] = [
   {
     name: "Rings",
     href: "/products/rings",
     image: photo("photo-1605100804763-247f67b3557e"),
-    description: "Solitaires, halos and everyday bands",
+    description: "Solitaires, bands & signatures",
   },
   {
     name: "Earrings",
     href: "/products/earrings",
     image: photo("photo-1619119069152-a2b331eb392a"),
-    description: "Drops, studs and luminous details",
+    description: "Studs, drops & hoops",
   },
   {
     name: "Necklaces",
     href: "/products/necklaces",
     image: photo("photo-1601821765780-754fa98637c1"),
-    description: "Pendants drawn close to the light",
+    description: "Pendants & fine chains",
+  },
+  {
+    name: "Pendants",
+    href: "/products/necklaces",
+    image: photo("photo-1599643478518-a784e5dc4c8f"),
+    description: "Delicate everyday icons",
   },
   {
     name: "Bracelets",
     href: "/products/bracelets",
     image: photo("photo-1602173574767-37ac01994b2c"),
-    description: "Refined lines for the wrist",
+    description: "Bangles & tennis bracelets",
   },
   {
-    name: "Engagement Rings",
-    href: "/products/engagement-rings",
-    image: photo("photo-1603561591411-07134e71a2a9"),
-    description: "Heirloom beginnings, made forever",
+    name: "Mangalsutras",
+    href: "/products?q=mangalsutra",
+    image: ref(11),
+    description: "Sacred symbols, modern craft",
   },
 ];
 
@@ -108,5 +121,34 @@ export const collections: Collection[] = [
   },
 ];
 
+export const occasions: Occasion[] = [
+  {
+    name: "Everyday Elegance",
+    href: "/products",
+    image: photo("photo-1611652022419-a9419f74343d"),
+    description: "Effortless pieces for the moments in between.",
+  },
+  {
+    name: "Wedding Collection",
+    href: "/products/wedding-jewellery",
+    image: photo("photo-1603561591411-07134e71a2a9"),
+    description: "Heirlooms for the day you remember forever.",
+  },
+  {
+    name: "Anniversary Gifts",
+    href: "/products/engagement-rings",
+    image: photo("photo-1605100804763-247f67b3557e"),
+    description: "A lasting way to mark a love that grows.",
+  },
+  {
+    name: "Festive Jewellery",
+    href: "/collections",
+    image: ref(9),
+    description: "Radiance made for celebration and tradition.",
+  },
+];
+
 export const storyImage = ref(11);
 export const craftImages = [ref(3), ref(9)];
+export const heroImage = ref(10);
+export const featuredCollectionImage = ref(1);

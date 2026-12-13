@@ -1,4 +1,4 @@
--- Row Level Security policies for Vara
+﻿-- Row Level Security policies for Devarts
 -- Execute after 001_schema.sql
 
 begin;
@@ -301,3 +301,4 @@ revoke all on function public.enforce_order_status() from public;
 revoke all on function public.enforce_review_approval() from public;
 
 commit;
+

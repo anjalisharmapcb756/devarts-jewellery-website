@@ -13,7 +13,7 @@ const cartInput = z.object({
   items: z.array(z.object({
     productId: z.string().trim().min(1).max(200),
     quantity: z.coerce.number().int().min(1).max(20),
-    selection: z.record(z.unknown()).optional(),
+    selection: z.record(z.string(), z.unknown()).optional(),
     unitPrice: z.number().finite().nonnegative().optional(),
   })).max(50),
 });

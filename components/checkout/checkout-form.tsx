@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -199,7 +199,7 @@ export function CheckoutForm({ products, initialEmail = "" }: { products: Produc
       <div className="mt-12 border border-border bg-surface-muted/30 p-10 text-center">
         <p className="font-display text-3xl text-foreground">Your bag is empty</p>
         <p className="mt-3 text-sm text-muted">Add items before checking out.</p>
-        <Link href="/products" className="mt-6 inline-flex bg-foreground px-6 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase">Explore Jewellery</Link>
+        <Link href="/products" className="mt-6 inline-flex bg-foreground px-6 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase">Continue Shopping</Link>
       </div>
     );
   }
@@ -246,7 +246,7 @@ export function CheckoutForm({ products, initialEmail = "" }: { products: Produc
       </div>
 
       <aside className="h-fit border border-border bg-surface-muted/30 p-6 lg:sticky lg:top-32">
-        <p className="text-xs font-medium tracking-[0.24em] text-accent-text uppercase">Order Summary</p>
+        <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">Order Summary</p>
         <div className="mt-6 space-y-4">
           {items.map((item: any) => (
             <div key={item.key} className="flex justify-between gap-4 border-b border-border pb-4 text-sm">
@@ -293,7 +293,7 @@ export function CheckoutForm({ products, initialEmail = "" }: { products: Produc
         <button type="button" onClick={pay} disabled={loading || quoteLoading} className="mt-6 w-full bg-foreground px-6 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50">
           {loading ? "Processing..." : "Pay with Razorpay"}
         </button>
-        <p className="mt-4 text-xs leading-6 text-muted">Payments are processed securely by Razorpay. Totals and stock are validated server-side before order confirmation.</p>
+        <p className="mt-4 text-xs leading-6 text-muted">Payment method: Razorpay (secure checkout). Totals, stock, and payment are validated server-side before order confirmation.</p>
       </aside>
     </div>
   );

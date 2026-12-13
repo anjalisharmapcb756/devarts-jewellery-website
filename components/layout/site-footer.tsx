@@ -1,3 +1,4 @@
+﻿import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
 import { Container } from "@/components/ui/container";
@@ -13,37 +14,27 @@ import {
   luxuryTransition,
 } from "@/components/ui/design-system";
 
-const jewelleryLinks = [
-  { label: "Rings", href: "/products/rings" },
-  { label: "Earrings", href: "/products/earrings" },
-  { label: "Necklaces", href: "/products/necklaces" },
-  { label: "Bracelets", href: "/products/bracelets" },
-  { label: "Engagement", href: "/products/engagement-rings" },
-  { label: "Collections", href: "/collections" },
-  { label: "New Arrivals", href: "/#new-arrivals" },
-];
-
-const companyLinks = [
+const aboutLinks = [
+  { label: "About DEVARTS", href: "/info/our-story" },
   { label: "Our Story", href: "/info/our-story" },
-  { label: "Gallery", href: "/gallery" },
   { label: "Collections", href: "/collections" },
-  { label: "Contact", href: "/info/contact" },
-  { label: "My Account", href: "/account" },
+  { label: "Gallery", href: "/gallery" },
 ];
 
-const supportLinks = [
+const serviceLinks = [
   { label: "Contact Us", href: "/info/contact" },
-  { label: "Shipping Information", href: "/info/shipping" },
-  { label: "Returns & Exchange", href: "/info/returns" },
-  { label: "Jewellery Care", href: "/info/care" },
+  { label: "Customer Support", href: "/info/contact" },
+  { label: "Shipping Policy", href: "/info/shipping" },
+  { label: "Return Policy", href: "/info/returns" },
   { label: "FAQs", href: "/info/faqs" },
+  { label: "Jewellery Care", href: "/info/care" },
 ];
 
-const legalLinks = [
+const policyLinks = [
   { label: "Privacy Policy", href: "/info/privacy" },
   { label: "Terms & Conditions", href: "/info/terms" },
-  { label: "Shipping Information", href: "/info/shipping" },
-  { label: "Returns Information", href: "/info/returns" },
+  { label: "Shipping Policy", href: "/info/shipping" },
+  { label: "Return Policy", href: "/info/returns" },
 ];
 
 const socialLinks = [
@@ -71,7 +62,7 @@ function FooterColumn({
       <h2 className={eyebrowClass}>{title}</h2>
       <ul className="mt-6 space-y-3">
         {links.map((link) => (
-          <li key={link.label}>
+          <li key={`${title}-${link.label}`}>
             <Link
               href={link.href}
               className={`text-body-sm text-white/65 ${luxuryTransition} hover:text-accent`}
@@ -95,57 +86,68 @@ export function SiteFooter() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
-              className={`inline-block font-display text-display-sm tracking-display ${focusRing}`}
+              aria-label="DEVARTS home"
+              className={`inline-flex items-center gap-3 ${focusRing}`}
             >
-              DEVARTS
+              <span className="relative h-10 w-10 overflow-hidden rounded-control border border-white/15 bg-white/5">
+                <Image src="/icon.svg" alt="" fill sizes="40px" className="object-cover" />
+              </span>
+              <span className="font-display text-[2rem] leading-none tracking-display text-on-dark">DEVARTS</span>
             </Link>
             <p className="mt-6 max-w-sm text-body-sm leading-7 text-white/70">
-              Fine jewellery crafted with intention — quiet silhouettes, considered materials
-              and pieces made to live with you for a lifetime.
+              Devarts is a fine jewellery house devoted to timeless design, thoughtful craftsmanship,
+              and a trusted luxury shopping experience.
             </p>
-            <div className="mt-8 space-y-2 text-body-sm text-white/70">
+
+            <div className="mt-8 space-y-3 text-body-sm text-white/70">
+              <p className="text-caption tracking-label text-white/45 uppercase">Contact</p>
               <p>
-                <span className="text-white/45">Email</span>{" "}
-                <a href="mailto:care@devarts.example" className={`${luxuryTransition} hover:text-accent`}>
-                  care@devarts.example
-                </a>
+                <Link href="/info/contact" className={`${luxuryTransition} hover:text-accent`}>
+                  Contact Us
+                </Link>
               </p>
               <p>
-                <span className="text-white/45">Hours</span> Mon–Sat, 10:00–19:00 IST
+                <Link href="/info/faqs" className={`${luxuryTransition} hover:text-accent`}>
+                  Customer Support &amp; FAQs
+                </Link>
               </p>
             </div>
-            <div className="mt-8 flex items-center gap-3">
-              {socialLinks.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={iconButtonStyles({
-                    size: "sm",
-                    variant: "ghost",
-                    className: "border-white/20 text-white/80 hover:text-accent",
-                  })}
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
+
+            <div className="mt-8">
+              <p className="text-caption tracking-label text-white/45 uppercase">Follow Devarts</p>
+              <div className="mt-3 flex items-center gap-3">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className={iconButtonStyles({
+                      size: "sm",
+                      variant: "ghost",
+                      className: "border-white/20 text-white/80 hover:text-accent",
+                    })}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          <FooterColumn title="Jewellery" links={jewelleryLinks} />
-          <FooterColumn title="Our Company" links={companyLinks} />
-          <FooterColumn title="Customer Support" links={supportLinks} />
+          <FooterColumn title="About DEVARTS" links={aboutLinks} />
+          <FooterColumn title="Customer Service" links={serviceLinks} />
+          <FooterColumn title="Policies" links={policyLinks} />
 
           <div>
             <h2 className={eyebrowClass}>Newsletter</h2>
             <p className="mt-6 text-body-sm leading-7 text-white/70">
-              Private previews, new collections and jewellery stories — sent with care.
+              Subscribe for new arrivals, collection previews, and Devarts stories.
             </p>
             <NewsletterForm variant="footer" />
             <div className="mt-8">
-              <p className="text-caption tracking-label text-white/45 uppercase">Payments</p>
+              <p className="text-caption tracking-label text-white/45 uppercase">Payment Information</p>
               <ul className="mt-3 flex flex-wrap gap-2" aria-label="Payment methods">
                 {paymentMarks.map((mark) => (
                   <li
@@ -158,7 +160,7 @@ export function SiteFooter() {
                 ))}
               </ul>
               <p className="mt-2 text-caption text-white/45">
-                Online methods appear when payment provider is enabled.
+                Available payment methods are shown securely at checkout.
               </p>
             </div>
           </div>
@@ -167,9 +169,9 @@ export function SiteFooter() {
         <div className="flex flex-col gap-6 pt-8 text-caption text-white/50 lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; {copyrightYear} Devarts. All rights reserved.</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
-            {legalLinks.map((link) => (
+            {policyLinks.map((link) => (
               <Link
-                key={link.label}
+                key={`legal-${link.label}`}
                 href={link.href}
                 className={`${luxuryTransition} hover:text-accent`}
               >

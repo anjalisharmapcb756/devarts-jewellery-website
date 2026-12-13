@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { ButtonLink } from "@/components/ui/design-system/button";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/container";
@@ -6,23 +6,21 @@ import { storyImage } from "@/lib/data/homepage";
 
 export function BrandStorySection() {
   return (
-    <section id="story" className="border-t border-border py-20 sm:py-24" aria-labelledby="brand-story-heading">
-      <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+    <section id="story" className="border-y border-border bg-surface-muted/35 py-20 sm:py-24" aria-labelledby="brand-story-heading">
+      <Container className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="relative">
-          <div className="relative aspect-[5/4] overflow-hidden bg-surface-muted">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-card bg-surface-muted shadow-card">
             <Image
               src={storyImage}
-              alt="Devarts bridal jewellery styled in warm, natural light"
+              alt="Devarts fine jewellery styled in warm natural light"
               fill
-              sizes="(min-width: 1024px) 55vw, 100vw"
+              sizes="(min-width: 1024px) 54vw, 100vw"
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-6 right-6 hidden border border-border bg-surface px-6 py-5 shadow-card sm:block">
-            <p className="font-display text-card-title text-foreground">Made slowly.</p>
-            <p className="mt-1 text-caption tracking-label text-muted uppercase">
-              Worn for a lifetime
-            </p>
+          <div className="absolute -bottom-5 right-6 hidden border border-border bg-surface px-6 py-5 shadow-card sm:block">
+            <p className="font-display text-card-title tracking-display text-foreground">Made with intention.</p>
+            <p className="mt-1 text-caption tracking-label text-muted uppercase">Worn for a lifetime</p>
           </div>
         </div>
 
@@ -30,26 +28,33 @@ export function BrandStorySection() {
           <div className="flex items-center gap-4">
             <span className="h-px w-10 bg-accent" aria-hidden="true" />
             <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
-              Our Story
+              The Devarts Story
             </p>
           </div>
           <h2
             id="brand-story-heading"
             className="mt-5 font-display text-display-sm leading-[1.06] tracking-display text-foreground"
           >
-            A house built on patience, precision and wonder.
+            The Art of Timeless Beauty
           </h2>
           <p className="mt-6 text-body-lg leading-8 text-muted">
-            Devarts began with a simple belief: fine jewellery should feel as
-            considered as the moments it marks. We work in small batches,
-           choosing each stone for its character and finishing every setting by hand.
+            Devarts is a celebration of fine craftsmanship and quiet luxury. We create jewellery
+            that feels personal — thoughtfully designed, beautifully finished, and made to honour
+            life&apos;s most meaningful moments. From everyday elegance to once-in-a-lifetime
+            treasures, every Devarts piece is crafted to be cherished today and for generations.
           </p>
-          <blockquote className="mt-8 border-l border-accent pl-6 font-display text-2xl italic leading-snug text-foreground">
-            “A piece should feel inevitable — as though it was always meant to
-            be yours.”
-          </blockquote>
+          <div className="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
+            <div>
+              <p className="font-display text-xl text-foreground">Considered craft</p>
+              <p className="mt-2 text-body-sm leading-7 text-muted">Each design is refined by hand for balance, comfort, and lasting beauty.</p>
+            </div>
+            <div>
+              <p className="font-display text-xl text-foreground">Made to last</p>
+              <p className="mt-2 text-body-sm leading-7 text-muted">Precious materials and enduring forms, chosen to stay with you.</p>
+            </div>
+          </div>
           <ButtonLink href="/info/our-story" variant="link" className="mt-8">
-            Read our story
+            Discover our story
             <ArrowRightIcon className="h-4 w-4" />
           </ButtonLink>
         </div>

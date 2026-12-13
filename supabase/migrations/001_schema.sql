@@ -1,4 +1,4 @@
--- Vara jewellery e-commerce schema
+﻿-- Devarts jewellery e-commerce schema
 -- Execute in Supabase SQL Editor or via Supabase CLI.
 -- Prerequisites: Supabase project with Auth enabled (auth.users exists).
 
@@ -401,3 +401,4 @@ after insert or update or delete on public.reviews
 for each row execute function public.refresh_product_review_stats();
 
 commit;
+
