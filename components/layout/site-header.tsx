@@ -76,38 +76,43 @@ function MegaMenu({
   open,
   id,
   labelledBy,
+  onNavigate,
 }: {
   item: NavItem;
   open: boolean;
   id: string;
   labelledBy: string;
+  onNavigate: () => void;
 }) {
   if (!item.columns?.length && !item.featured) return null;
 
   return (
     <div
       id={id}
+      role="region"
       aria-labelledby={labelledBy}
+      aria-hidden={!open}
       className={[
-        "absolute inset-x-0 top-full z-[var(--z-overlay)] border-b border-border bg-surface shadow-overlay",
+        "absolute inset-x-0 top-full z-[var(--z-overlay)] border-b border-border bg-surface/98 shadow-overlay backdrop-blur-sm",
         "transition duration-[var(--duration-base)] ease-luxury",
         open
           ? "visible translate-y-0 opacity-100 pointer-events-auto"
-          : "invisible -translate-y-2 opacity-0 pointer-events-none",
+          : "invisible -translate-y-1 opacity-0 pointer-events-none",
       ].join(" ")}
     >
-      <Container className="py-10">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr_280px]">
+      <Container className="py-8 lg:py-10">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1fr_280px] lg:gap-10">
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-2">
             {item.columns?.map((column) => (
               <div key={column.title}>
                 <p className={eyebrowClass}>{column.title}</p>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {column.links.map((link) => (
                     <li key={`${column.title}-${link.label}-${link.href}`}>
                       <Link
                         href={link.href}
-                        className={`block text-body-sm text-muted ${luxuryTransition} hover:text-accent-text`}
+                        onClick={onNavigate}
+                        className={`inline-flex py-0.5 text-body-sm text-muted ${luxuryTransition} hover:text-accent-text ${focusRing}`}
                       >
                         {link.label}
                       </Link>
@@ -119,7 +124,11 @@ function MegaMenu({
           </div>
 
           {item.featured ? (
-            <Link href={item.featured.href} className="group/feature block">
+            <Link
+              href={item.featured.href}
+              onClick={onNavigate}
+              className={`group/feature block ${focusRing}`}
+            >
               <div className="relative aspect-[4/5] overflow-hidden rounded-control border border-border bg-surface-muted">
                 <Image
                   src={item.featured.image}
@@ -132,11 +141,11 @@ function MegaMenu({
                   Featured
                 </Badge>
               </div>
-              <p className="mt-5 font-display text-card-title tracking-display text-foreground">
+              <p className="mt-4 font-display text-card-title tracking-display text-foreground">
                 {item.featured.title}
               </p>
               <p className="mt-2 text-body-sm text-muted">{item.featured.description}</p>
-              <span className="mt-4 inline-flex items-center gap-2 text-caption font-medium tracking-label text-accent-text uppercase">
+              <span className="mt-3 inline-flex items-center gap-2 text-caption font-medium tracking-label text-accent-text uppercase">
                 Discover
                 <span aria-hidden="true">&rarr;</span>
               </span>
@@ -226,8 +235,11 @@ function MobileMenu({
   if (!open) return null;
 
   return (
-    <div id="mobile-menu" className="border-t border-border bg-surface md:hidden">
-      <Container className="py-6">
+    <div
+      id="mobile-menu"
+      className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-border bg-surface md:hidden"
+    >
+      <Container className="py-5 sm:py-6">
         <nav aria-label="Mobile navigation">
           <ul className="space-y-1">
             {mainNavigation.map((item) => {
@@ -241,7 +253,7 @@ function MobileMenu({
                     <Link
                       href={item.href}
                       onClick={onClose}
-                      className="flex-1 py-3 font-display text-[1.35rem] tracking-display text-foreground"
+                      className={`flex-1 py-3 font-display text-[1.3rem] tracking-display text-foreground ${focusRing}`}
                     >
                       {item.label}
                     </Link>
@@ -264,17 +276,17 @@ function MobileMenu({
                   </div>
 
                   {hasMenu && expanded ? (
-                    <div id={`${sectionKey}-panel`} className="mb-4 mt-2 grid gap-5">
+                    <div id={`${sectionKey}-panel`} className="mb-4 mt-1 grid gap-5">
                       {item.columns?.map((column) => (
                         <div key={column.title}>
                           <p className={eyebrowClass}>{column.title}</p>
-                          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
                             {column.links.map((link) => (
                               <li key={`${column.title}-${link.label}-${link.href}`}>
                                 <Link
                                   href={link.href}
                                   onClick={onClose}
-                                  className="block py-1.5 text-body-sm text-muted"
+                                  className={`block py-1.5 text-body-sm text-muted ${luxuryTransition} hover:text-accent-text ${focusRing}`}
                                 >
                                   {link.label}
                                 </Link>
@@ -427,7 +439,10 @@ export function SiteHeader() {
                 className="md:hidden"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-menu"
-                onClick={() => setMobileOpen((value) => !value)}
+                onClick={() => {
+                  setActiveMenu(null);
+                  setMobileOpen((value) => !value);
+                }}
               >
                 {mobileOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
               </IconButton>
@@ -435,14 +450,20 @@ export function SiteHeader() {
                 label="Open search"
                 variant="ghost"
                 size="sm"
-                onClick={() => setSearchOpen(true)}
+                onClick={() => {
+                  setActiveMenu(null);
+                  setSearchOpen(true);
+                }}
               >
                 <SearchIcon className="h-5 w-5" />
               </IconButton>
               <button
                 type="button"
-                onClick={() => setSearchOpen(true)}
-                className={`hidden items-center gap-2 px-2 py-2 text-caption tracking-label text-muted uppercase md:inline-flex ${luxuryTransition} hover:text-accent-text ${focusRing}`}
+                onClick={() => {
+                  setActiveMenu(null);
+                  setSearchOpen(true);
+                }}
+                className={`hidden items-center gap-2 px-2 py-2 text-[12px] tracking-[0.1em] text-muted uppercase md:inline-flex ${luxuryTransition} hover:text-foreground ${focusRing}`}
               >
                 Search
               </button>
@@ -451,6 +472,10 @@ export function SiteHeader() {
             <Link
               href="/"
               aria-label="DEVARTS home"
+              onClick={() => {
+                setMobileOpen(false);
+                setActiveMenu(null);
+              }}
               className={`inline-flex items-center gap-3 justify-self-center ${focusRing}`}
             >
               <span className="relative hidden h-9 w-9 overflow-hidden rounded-control border border-border bg-surface-muted sm:block">
@@ -488,7 +513,7 @@ export function SiteHeader() {
 
           <nav
             aria-label="Main navigation"
-            className="hidden border-t border-border md:block"
+            className="hidden border-t border-border/80 md:block"
             onKeyDown={(event) => {
               if (event.key === "Escape") setActiveMenu(null);
             }}
@@ -498,35 +523,49 @@ export function SiteHeader() {
               }
             }}
           >
-            <ul className="flex items-center justify-center gap-7 lg:gap-9">
+            <ul className="flex items-center justify-center gap-x-6 lg:gap-x-8">
               {mainNavigation.map((item) => {
                 const hasMenu = Boolean(item.columns?.length || item.featured);
                 const menuId = `mega-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                 const triggerId = `nav-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                 const open = activeMenu === item.label;
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
                 return (
                   <li
                     key={item.label}
-                    className="relative"
-                    onMouseEnter={() => hasMenu && setActiveMenu(item.label)}
-                    onMouseLeave={() => hasMenu && setActiveMenu(null)}
+                    className="static"
+                    onMouseEnter={() => setActiveMenu(hasMenu ? item.label : null)}
                   >
-                    <div className="flex items-center py-3.5">
+                    <div className="flex items-center gap-0.5 py-3">
                       <Link
                         id={triggerId}
                         href={item.href}
-                        onFocus={() => hasMenu && setActiveMenu(item.label)}
+                        onFocus={() => setActiveMenu(hasMenu ? item.label : null)}
+                        onClick={() => setActiveMenu(null)}
                         aria-haspopup={hasMenu ? "true" : undefined}
                         aria-expanded={hasMenu ? open : undefined}
                         aria-controls={hasMenu ? menuId : undefined}
                         className={[
-                          "text-[12px] font-medium tracking-[0.14em] uppercase whitespace-nowrap",
+                          "relative whitespace-nowrap py-1 text-[12px] font-medium tracking-[0.14em] uppercase",
                           luxuryTransition,
-                          open ? "text-accent-text" : "text-muted hover:text-accent-text",
+                          focusRing,
+                          open || isActive
+                            ? "text-foreground"
+                            : "text-muted hover:text-foreground",
                         ].join(" ")}
                       >
                         {item.label}
+                        <span
+                          aria-hidden="true"
+                          className={[
+                            "absolute -bottom-3 left-0 h-px w-full bg-accent transition-opacity duration-[var(--duration-base)] ease-luxury",
+                            open || isActive ? "opacity-100" : "opacity-0",
+                          ].join(" ")}
+                        />
                       </Link>
                       {hasMenu ? (
                         <button
@@ -535,10 +574,10 @@ export function SiteHeader() {
                           aria-expanded={open}
                           aria-controls={menuId}
                           onClick={() => setActiveMenu(open ? null : item.label)}
-                          className={`ml-1 p-1 text-muted ${luxuryTransition} ${focusRing} hover:text-accent-text`}
+                          className={`inline-flex items-center justify-center p-1 text-muted ${luxuryTransition} ${focusRing} hover:text-foreground`}
                         >
                           <ChevronDownIcon
-                            className={`h-3.5 w-3.5 transition duration-[var(--duration-base)] ease-luxury ${
+                            className={`h-3.5 w-3.5 transition-transform duration-[var(--duration-base)] ease-luxury ${
                               open ? "rotate-180" : ""
                             }`}
                           />
@@ -547,7 +586,13 @@ export function SiteHeader() {
                     </div>
 
                     {hasMenu ? (
-                      <MegaMenu item={item} open={open} id={menuId} labelledBy={triggerId} />
+                      <MegaMenu
+                        item={item}
+                        open={open}
+                        id={menuId}
+                        labelledBy={triggerId}
+                        onNavigate={() => setActiveMenu(null)}
+                      />
                     ) : null}
                   </li>
                 );

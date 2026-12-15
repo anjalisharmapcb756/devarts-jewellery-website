@@ -46,16 +46,16 @@ export async function BestSellersSection() {
   return (
     <section
       id="best-sellers"
-      className="bg-background py-20 sm:py-24"
+      className="bg-background-secondary/40 py-16 sm:py-20"
       aria-labelledby="best-sellers-heading"
     >
       <span id="new-arrivals" className="block scroll-mt-28" aria-hidden="true" />
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow="Bestsellers"
-            title="Loved, chosen, cherished"
-            description="Discover the pieces our clients return to — crafted with brilliance, designed for every day and every occasion."
+            eyebrow="Best Sellers"
+            title="Most loved by our clientele"
+            description="Timeless designs chosen for their brilliance, craftsmanship, and effortless elegance."
             align="left"
             className="max-w-2xl"
           />

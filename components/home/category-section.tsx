@@ -8,13 +8,13 @@ import { categories } from "@/lib/data/homepage";
 
 export function CategorySection() {
   return (
-    <section className="py-20 sm:py-24" aria-labelledby="shop-by-category-heading">
+    <section className="py-14 sm:py-16" aria-labelledby="shop-by-category-heading">
       <Container>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             eyebrow="Shop by Category"
-            title="Find your signature"
-            description="From everyday essentials to heirloom treasures, explore jewellery made for every style and story."
+            title="Find your perfect piece"
+            description="Explore signature jewellery categories crafted for every style and moment."
             align="left"
             className="max-w-2xl"
           />
@@ -24,32 +24,32 @@ export function CategorySection() {
           </ButtonLink>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="mx-auto mt-8 grid max-w-[1120px] gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {categories.map((category) => (
             <Link
               key={category.name}
               href={category.href}
-              className="group relative block aspect-[3/4] overflow-hidden rounded-card border border-border bg-surface-muted shadow-card"
+              className="group relative block aspect-[4/5] overflow-hidden rounded-card border border-border bg-surface-muted shadow-card"
             >
               <Image
                 src={category.image}
                 alt={`${category.name} jewellery collection`}
                 fill
-                sizes="(min-width: 1280px) 16vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1280px) 14vw, (min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
                 className="object-cover transition duration-[var(--duration-slow)] ease-luxury group-hover:scale-[1.04]"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#252525]/80 via-[#252525]/15 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#252525]/78 via-[#252525]/12 to-transparent"
                 aria-hidden="true"
               />
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="text-eyebrow font-medium tracking-eyebrow text-accent uppercase">
+              <div className="absolute inset-x-0 bottom-0 p-4">
+                <p className="text-[10px] font-medium tracking-eyebrow text-accent uppercase">
                   Explore
                 </p>
-                <h3 className="mt-2 font-display text-card-title tracking-display text-on-dark">
+                <h3 className="mt-1.5 font-display text-[1.35rem] leading-tight tracking-display text-on-dark">
                   {category.name}
                 </h3>
-                <p className="mt-1 text-caption leading-6 text-on-dark/75">
+                <p className="mt-1 text-[12px] leading-5 text-on-dark/75">
                   {category.description}
                 </p>
               </div>

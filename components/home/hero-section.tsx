@@ -1,86 +1,146 @@
-﻿import Image from "next/image";
+﻿"use client";
+
+import { useCallback, useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/design-system/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/container";
-import { heroImage } from "@/lib/data/homepage";
+
+const heroSlides = [
+  {
+    src: "/images/banner/state-awards-hd-2026.png",
+    alt: "Dev Arts state award recognition banner",
+  },
+  {
+    src: "/images/banner/National award (2).png",
+    alt: "Dev Arts national award recognition banner",
+  },
+  {
+    src: "/images/banner/State Award 02-03.jpg",
+    alt: "Dev Arts state award achievement banner",
+  },
+] as const;
 
 export function HeroSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = heroSlides.length;
+
+  const goTo = useCallback((index: number) => {
+    setActiveIndex((index + total) % total);
+  }, [total]);
+
+  const goNext = useCallback(() => {
+    setActiveIndex((current) => (current + 1) % total);
+  }, [total]);
+
+  const goPrev = useCallback(() => {
+    setActiveIndex((current) => (current - 1 + total) % total);
+  }, [total]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % total);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [total, activeIndex]);
+
   return (
     <section className="border-b border-border bg-background" aria-labelledby="home-hero-heading">
-      <Container className="py-10 sm:py-14 lg:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          <div className="max-w-xl lg:py-6">
-            <div className="flex items-center gap-4">
-              <span className="h-px w-10 bg-accent" aria-hidden="true" />
-              <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
-                The Devarts Maison
-              </p>
-            </div>
+      <Container className="py-10 sm:py-12 lg:py-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+          <div className="max-w-xl">
+            <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
+              The Devarts Maison
+            </p>
 
             <h1
               id="home-hero-heading"
-              className="mt-6 font-display text-display-sm leading-[1.02] tracking-display text-foreground sm:text-[3.5rem] lg:text-display"
+              className="mt-4 max-w-xl font-display text-[2.4rem] leading-[0.96] tracking-display text-foreground sm:text-[3.25rem] lg:text-[4.25rem]"
             >
-              Jewellery That
-              <span className="block text-accent-text">Defines You</span>
+              Jewellery that
+              <span className="block">lives beyond time.</span>
             </h1>
 
-            <p className="mt-6 max-w-lg text-body-lg leading-8 text-muted">
-              Discover timeless designs crafted for life&apos;s most beautiful moments.
-              Each piece is shaped with care, made to be worn, loved, and remembered.
+            <p className="mt-6 max-w-lg text-body leading-7 text-muted sm:text-body-lg sm:leading-8">
+              Discover handcrafted designs and rare gemstones, shaped with quiet grandeur
+              for the moments you never forget.
             </p>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <ButtonLink href="/products" size="lg" variant="primary">
-                Explore Collection
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <ButtonLink href="/products" size="lg" variant="primary" className="min-w-[180px]">
+                Shop Now
                 <ArrowRightIcon className="h-4 w-4" />
               </ButtonLink>
-              <ButtonLink href="/info/our-story" size="lg" variant="secondary">
-                Discover DEVARTS
+              <ButtonLink href="/collections" size="lg" variant="secondary" className="min-w-[180px]">
+                Explore Collections
               </ButtonLink>
-            </div>
-
-            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-6">
-              {[
-                { value: "Hallmarked", label: "Precious metals" },
-                { value: "Certified", label: "Natural gemstones" },
-                { value: "Hand-finished", label: "Artisan craft" },
-              ].map((item) => (
-                <div key={item.label} className="min-w-[120px]">
-                  <p className="font-display text-xl text-foreground">{item.value}</p>
-                  <p className="mt-1 text-caption tracking-label text-muted uppercase">{item.label}</p>
-                </div>
-              ))}
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative w-full">
             <div
-              className="absolute -left-4 -top-4 hidden h-28 w-28 border border-accent/40 lg:block"
-              aria-hidden="true"
-            />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-surface-muted shadow-raised">
-              <Image
-                src={heroImage}
-                alt="Fine emerald and gold jewellery from the Devarts collection"
-                fill
-                priority
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 52vw, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#252525]/20 via-transparent to-transparent" aria-hidden="true" />
+              className="relative w-full overflow-hidden rounded-card bg-surface-muted shadow-raised"
+              aria-roledescription="carousel"
+              aria-label="Hero banner images"
+            >
+              {heroSlides.map((slide, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <div
+                    key={slide.src}
+                    className={[
+                      "w-full transition-opacity duration-700 ease-luxury",
+                      isActive ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0",
+                    ].join(" ")}
+                    aria-hidden={!isActive}
+                  >
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      className="hero-image"
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      fetchPriority={index === 0 ? "high" : "auto"}
+                      draggable={false}
+                    />
+                  </div>
+                );
+              })}
+
+              <button
+                type="button"
+                aria-label="Previous slide"
+                onClick={goPrev}
+                className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-surface/85 text-foreground shadow-card backdrop-blur-sm transition-colors duration-[var(--duration-base)] ease-luxury hover:border-accent hover:text-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                <ChevronLeftIcon className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next slide"
+                onClick={goNext}
+                className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-surface/85 text-foreground shadow-card backdrop-blur-sm transition-colors duration-[var(--duration-base)] ease-luxury hover:border-accent hover:text-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                <ChevronRightIcon className="h-5 w-5" />
+              </button>
             </div>
-            <div className="absolute bottom-6 left-6 right-6 border border-white/30 bg-surface/92 px-5 py-4 shadow-card backdrop-blur-sm sm:left-auto sm:right-6 sm:max-w-[280px]">
-              <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
-                Signature selection
-              </p>
-              <p className="mt-2 font-display text-card-title tracking-display text-foreground">
-                Crafted to be cherished
-              </p>
-              <p className="mt-1 text-body-sm text-muted">
-                Fine jewellery for every beautiful chapter.
-              </p>
+
+            <div className="mt-4 flex items-center justify-center gap-2" aria-label="Slide navigation">
+              {heroSlides.map((slide, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    aria-label={`Go to slide ${index + 1}`}
+                    aria-pressed={isActive}
+                    onClick={() => goTo(index)}
+                    className={[
+                      "h-2.5 rounded-full transition-all duration-[var(--duration-base)] ease-luxury focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      isActive ? "w-7 bg-accent" : "w-2.5 bg-border hover:bg-accent/60",
+                    ].join(" ")}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>

@@ -7,17 +7,16 @@ export function NewsletterSection() {
       <Container className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div className="max-w-xl">
           <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
-            Join the Devarts World
+            Newsletter
           </p>
           <h2
             id="newsletter-heading"
             className="mt-5 font-display text-display-sm leading-[1.05] tracking-display text-foreground"
           >
-            Be the first to discover
+            Enter the world of Devarts
           </h2>
           <p className="mt-6 text-body-lg leading-8 text-muted">
-            Receive new arrivals, exclusive previews, and stories from the Devarts atelier —
-            delivered with care to your inbox.
+            Receive early access to new collections, private offers, and stories from our atelier.
           </p>
         </div>
 

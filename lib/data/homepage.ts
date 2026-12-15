@@ -150,5 +150,5 @@ export const occasions: Occasion[] = [
 
 export const storyImage = ref(11);
 export const craftImages = [ref(3), ref(9)];
-export const heroImage = ref(10);
+export const heroImage = "/images/banner/state-awards-hd-2026.png";
 export const featuredCollectionImage = ref(1);
