@@ -55,7 +55,7 @@ async function OrderConfirmationContent({ params }: Props) {
         </div>
         <div className="border border-border bg-surface p-6">
           <h2 className="font-display text-2xl text-foreground">Shipping Address</h2>
-          {addr ? <p className="mt-4 text-sm leading-7 text-muted">{addr.fullName}<br />{addr.line1}{addr.line2 ? `, ${addr.line2}` : ""}<br />{addr.city}, {addr.state} {addr.postalCode}<br />{addr.country || "India"}<br />{addr.phone}</p> : <p className="mt-4 text-sm text-muted">—</p>}
+          {addr ? <p className="mt-4 text-sm leading-7 text-muted">{addr.fullName}<br />{addr.line1}{addr.line2 ? `, ${addr.line2}` : ""}<br />{addr.city}, {addr.state} {addr.postalCode}<br />{addr.country || "India"}<br />{addr.phone}</p> : <p className="mt-4 text-sm text-muted">â€”</p>}
         </div>
       </div>
       <aside className="h-fit border border-border bg-surface-muted/30 p-6">
