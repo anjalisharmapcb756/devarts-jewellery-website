@@ -416,7 +416,7 @@ export function ProductDetail({ product, relatedProducts, allProducts }: Product
                   <h3 className="mt-3 text-body font-medium text-foreground">{review.title}</h3>
                   <p className="mt-2 text-body-sm leading-7 text-muted">{review.content}</p>
                   <p className="mt-3 text-caption tracking-label text-muted uppercase">
-                    {review.author} {review.verified ? "· Verified Buyer" : ""}
+                    {review.author} {review.verified ? "? Verified Buyer" : ""}
                   </p>
                 </article>
               ))

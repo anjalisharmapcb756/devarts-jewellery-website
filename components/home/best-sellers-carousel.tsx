@@ -117,20 +117,31 @@ export function BestSellersCarousel({
         aria-label={activeTab === "best" ? "Best sellers" : "New arrivals"}
         className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {items.map((product) => (
-          <div
-            key={product.id}
-            className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[23%]"
-          >
-            <ProductCard
-              product={product}
-              onQuickView={(selected) => {
-                const full = items.find((item) => item.id === selected.id);
-                setQuickView(full ?? null);
-              }}
-            />
+        {items.length > 0 ? (
+          items.map((product) => (
+            <div
+              key={product.id}
+              className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[23%]"
+            >
+              <ProductCard
+                product={product}
+                onQuickView={(selected) => {
+                  const full = items.find((item) => item.id === selected.id);
+                  setQuickView(full ?? null);
+                }}
+              />
+            </div>
+          ))
+        ) : (
+          <div className="w-full rounded-card border border-border bg-surface px-6 py-12 text-center shadow-card">
+            <p className="font-display text-2xl tracking-display text-foreground">
+              {activeTab === "best" ? "Best sellers coming soon" : "New arrivals coming soon"}
+            </p>
+            <p className="mt-3 text-body-sm leading-7 text-muted">
+              Explore our full jewellery collection while we curate this selection.
+            </p>
           </div>
-        ))}
+        )}
       </div>
 
       <QuickViewModal product={quickView} onClose={() => setQuickView(null)} />

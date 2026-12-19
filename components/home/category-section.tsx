@@ -29,7 +29,7 @@ export function CategorySection() {
             <Link
               key={category.name}
               href={category.href}
-              className="group relative block aspect-[4/5] overflow-hidden rounded-card border border-border bg-surface-muted shadow-card"
+              className="group relative block aspect-[4/5] overflow-hidden rounded-card border border-border bg-surface-muted shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               <Image
                 src={category.image}
@@ -39,17 +39,17 @@ export function CategorySection() {
                 className="object-cover transition duration-[var(--duration-slow)] ease-luxury group-hover:scale-[1.04]"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#252525]/78 via-[#252525]/12 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#252525]/82 via-[#252525]/28 to-[#252525]/5"
                 aria-hidden="true"
               />
-              <div className="absolute inset-x-0 bottom-0 p-4">
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                 <p className="text-[10px] font-medium tracking-eyebrow text-accent uppercase">
                   Explore
                 </p>
-                <h3 className="mt-1.5 font-display text-[1.35rem] leading-tight tracking-display text-on-dark">
+                <h3 className="mt-1.5 font-display text-[1.45rem] leading-tight tracking-display text-on-dark drop-shadow-sm">
                   {category.name}
                 </h3>
-                <p className="mt-1 text-[12px] leading-5 text-on-dark/75">
+                <p className="mt-1.5 text-[12px] leading-5 text-white/85">
                   {category.description}
                 </p>
               </div>

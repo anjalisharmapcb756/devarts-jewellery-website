@@ -45,7 +45,7 @@ const baseProducts: Product[] = [
   {
     id: "p3",
     slug: "lumiere-drop-earrings",
-    name: "Lumière Drop Earrings",
+    name: "Lumi?re Drop Earrings",
     description: "Elegant diamond drop earrings for evening radiance.",
     price: 72500,
     originalPrice: 82000,
@@ -62,7 +62,7 @@ const baseProducts: Product[] = [
   {
     id: "p4",
     slug: "etoile-gold-bracelet",
-    name: "Étoile Gold Bracelet",
+    name: "?toile Gold Bracelet",
     description: "A delicate gold bracelet crafted for everyday luxury.",
     price: 56800,
     currency: "INR",
@@ -95,7 +95,7 @@ const baseProducts: Product[] = [
   {
     id: "p6",
     slug: "solene-sapphire-necklace",
-    name: "Solène Sapphire Necklace",
+    name: "Sol?ne Sapphire Necklace",
     description: "A deep blue sapphire pendant on a platinum chain.",
     price: 134000,
     originalPrice: 149000,

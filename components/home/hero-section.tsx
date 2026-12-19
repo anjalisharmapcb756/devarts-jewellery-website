@@ -49,7 +49,7 @@ export function HeroSection() {
         <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <div className="max-w-xl">
             <p className="text-eyebrow font-medium tracking-eyebrow text-accent-text uppercase">
-              The Devarts Maison
+              Award-Winning Fine Jewellery
             </p>
 
             <h1
@@ -61,18 +61,26 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-6 max-w-lg text-body leading-7 text-muted sm:text-body-lg sm:leading-8">
-              Discover handcrafted designs and rare gemstones, shaped with quiet grandeur
-              for the moments you never forget.
+              Discover handcrafted diamond and gemstone jewellery by Devarts — a
+              State &amp; National Award-recognised house, made for the moments you never forget.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <ButtonLink href="/products" size="lg" variant="primary" className="min-w-[180px]">
-                Shop Now
+                Shop Jewellery
                 <ArrowRightIcon className="h-4 w-4" />
               </ButtonLink>
-              <ButtonLink href="/collections" size="lg" variant="secondary" className="min-w-[180px]">
-                Explore Collections
+              <ButtonLink href="/products/rings" size="lg" variant="secondary" className="min-w-[180px]">
+                Shop Rings
               </ButtonLink>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-caption tracking-label text-muted uppercase">
+              <span>Certified Gemstones</span>
+              <span className="text-border" aria-hidden="true">|</span>
+              <span>Handcrafted in India</span>
+              <span className="text-border" aria-hidden="true">|</span>
+              <span>Award-Winning Craft</span>
             </div>
           </div>
 
