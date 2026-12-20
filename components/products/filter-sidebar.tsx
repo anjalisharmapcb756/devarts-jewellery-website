@@ -36,10 +36,10 @@ type FilterSidebarProps = {
 };
 
 const fallbackPriceRanges = [
-  { label: "Under ₹50,000", value: "0-50000" },
+  { label: "Under ?50,000", value: "0-50000" },
   { label: "₹50,000 – ₹1,00,000", value: "50000-100000" },
   { label: "₹1,00,000 – ₹2,00,000", value: "100000-200000" },
-  { label: "Above ₹2,00,000", value: "200000-" },
+  { label: "Above ?2,00,000", value: "200000-" },
 ];
 
 function CheckboxGroup({
